@@ -25,6 +25,8 @@ class UserSeeder extends Seeder
                         'plant_id' => 1,
                         'department' => 'FAT',
                         'license' => 'administrator', 
+                        'created_at' => now(),
+                        'updated_at' => now(),
                     ],
                     // Add more plant data as needed
                 ];
