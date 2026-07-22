@@ -93,23 +93,6 @@
                                     @enderror
                                 </div>
 
-                                <label for="">Legacy Expired Date (not used for FEFO)</label>
-                                <div class="input-group mb-4">
-                                    <input type="date" name="expdate"
-                                        class="form-control @error('expdate') is-invalid @enderror"
-                                        placeholder="{{ __('Expdate') }}" value="{{ old('expdate', $item->expdate) }}">
-                                    <div class="input-group-append">
-                                        <div class="input-group-text">
-                                            <span class="fas fa-envelope"></span>
-                                        </div>
-                                    </div>
-                                    @error('expdate')
-                                        <span class="error invalid-feedback">
-                                            {{ $message }}
-                                        </span>
-                                    @enderror
-                                </div>
-
                                 <label for="">Item Group</label>
                                 <div class="input-group mb-4">
                                     <select type="text" name="itemgroup_id"

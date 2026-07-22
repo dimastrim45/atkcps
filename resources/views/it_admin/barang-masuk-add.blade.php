@@ -103,8 +103,16 @@
                                 <br>
                                 <br>
                                 <div class="form-outline w-50 mb-4 ml-4">
-                                    <label class="form-label" for="remarks">Remarks</label>
-                                    <textarea class="form-control" id="remarks" rows="3" name="remarks"></textarea>
+                                    <label class="form-label" for="remarks">
+                                        Remarks <span class="text-danger" aria-hidden="true">*</span>
+                                    </label>
+                                    <textarea class="form-control @error('remarks') is-invalid @enderror" id="remarks" rows="3"
+                                        name="remarks" required>{{ old('remarks') }}</textarea>
+                                    @error('remarks')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
                                 </div>
                                 <br>
                                 <input type="submit" value="Submit" class="ml-4 btn btn-success" id="submitBtn">

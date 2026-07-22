@@ -30,7 +30,7 @@ class StoreBarangMasukRequest extends FormRequest
             'subtotal.*' => 'required|numeric|min:0',
             'expdate.*' => 'nullable|date',
             'qty.*' => 'required|integer|min:1',
-            'remarks' => 'nullable|string|max:255',
+            'remarks' => 'required|string|max:255',
         ];
     }
 }
