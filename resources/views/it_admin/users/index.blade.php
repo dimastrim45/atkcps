@@ -68,7 +68,7 @@
                                                         @method('DELETE')
 
                                                         <button type="submit" class="btn btn-danger"
-                                                            onclick="return confirm('Are you sure you want to delete this user?')">Remove</button>
+                                                            onclick="return confirm('Apakah Anda yakin ingin menghapus pengguna ini?')">Remove</button>
                                                     </form>
                                                     <a href="user/edit/{{ $user->email }}"><button type="button"
                                                             class="btn btn-warning">Edit</button></a>
