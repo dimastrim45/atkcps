@@ -26,7 +26,7 @@ class StorePermintaanRequest extends FormRequest
             'qty.*'       => 'required|numeric|min:0',
             'price.*'     => 'required|numeric|min:0',
             'expdate.*'   => 'nullable|date',
-            'remarks'     => 'nullable|string|max:255',
+            'remarks'     => 'required|string|max:255',
             'duedate.*'   => 'required|date|future_or_today',
         ];
     }
