@@ -44,6 +44,8 @@ class StockBatchAllocationServiceTest extends TestCase
         $this->assertSame(50, $batchB->fresh()->remaining_qty);
         $this->assertSame(0, $batchC->fresh()->remaining_qty);
         $this->assertSame(StockBatch::STATUS_DEPLETED, $batchC->fresh()->status);
+        $this->assertStringContainsString('C / 2026-07-25 / qty 20', $line->fresh()->allocated_batch_summary);
+        $this->assertStringContainsString('A / 2026-08-01 / qty 25', $line->fresh()->allocated_batch_summary);
     }
 
     public function test_equal_expiry_uses_oldest_receipt_and_null_expiry_is_last(): void
@@ -61,6 +63,7 @@ class StockBatchAllocationServiceTest extends TestCase
             [$older->id, $newer->id, $nonExpiring->id],
             $line->pengeluaranBatchAllocations()->orderBy('id')->pluck('stock_batch_id')->all()
         );
+        $this->assertStringContainsString('Non-expiring', $line->fresh()->allocated_batch_summary);
     }
 
     public function test_expired_quarantined_and_cancelled_batches_are_excluded(): void
@@ -85,5 +88,57 @@ class StockBatchAllocationServiceTest extends TestCase
         $this->assertSame(10, $quarantined->fresh()->remaining_qty);
         $this->assertSame(10, $cancelled->fresh()->remaining_qty);
         $this->assertDatabaseCount('pengeluaran_batch_allocations', 0);
+    }
+
+    public function test_non_positive_requested_quantity_is_rejected_without_mutating_stock(): void
+    {
+        $item = $this->createInventoryItem(['qty' => 5]);
+        $user = $this->createInventoryUser();
+        $batch = $this->createBatch($item, [
+            'initial_qty' => 5,
+            'remaining_qty' => 5,
+        ]);
+        $line = $this->createPengeluaranLine($item, $user);
+
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Requested quantity must be at least 1.');
+
+        try {
+            app(StockBatchAllocationService::class)->allocate($item, 0, $line);
+        } finally {
+            $this->assertSame(5, $batch->fresh()->remaining_qty);
+            $this->assertDatabaseCount('pengeluaran_batch_allocations', 0);
+        }
+    }
+
+    public function test_available_quantity_and_synchronization_use_only_available_batches(): void
+    {
+        $item = $this->createInventoryItem(['qty' => 999]);
+        $this->createBatch($item, [
+            'expiry_date' => '2026-08-01',
+            'initial_qty' => 4,
+            'remaining_qty' => 4,
+        ]);
+        $this->createBatch($item, [
+            'expiry_date' => null,
+            'initial_qty' => 3,
+            'remaining_qty' => 3,
+        ]);
+        $this->createBatch($item, [
+            'expiry_date' => '2026-07-21',
+            'initial_qty' => 5,
+            'remaining_qty' => 5,
+        ]);
+        $this->createBatch($item, [
+            'status' => StockBatch::STATUS_QUARANTINED,
+            'initial_qty' => 6,
+            'remaining_qty' => 6,
+        ]);
+        $service = app(StockBatchAllocationService::class);
+
+        $this->assertSame(7, $service->availableQuantity($item));
+        $this->assertSame(7, $service->availableQuantity($item->id));
+        $this->assertSame(7, $service->synchronizeItemQuantity($item));
+        $this->assertSame(7, $item->fresh()->qty);
     }
 }

@@ -52,4 +52,45 @@ class StockBatchOperationsCommandTest extends TestCase
             @unlink($path);
         }
     }
+
+    public function test_opening_import_rejects_a_snapshot_that_does_not_match_cached_item_quantity(): void
+    {
+        $item = $this->createInventoryItem(['qty' => 5]);
+        $path = tempnam(sys_get_temp_dir(), 'opening-stock-mismatch-');
+        file_put_contents($path, implode("\n", [
+            'item_id,batch_no,received_date,expiry_date,quantity,unit_cost',
+            "{$item->id},OPEN-MISMATCH,2026-07-01,2026-12-31,4,100.00",
+        ]));
+
+        try {
+            $this->artisan('stock:import-opening', ['file' => $path, '--commit' => true])
+                ->expectsOutputToContain('does not match items.qty')
+                ->assertFailed();
+
+            $this->assertDatabaseCount('stock_batches', 0);
+        } finally {
+            @unlink($path);
+        }
+    }
+
+    public function test_opening_import_rejects_items_that_already_have_batches(): void
+    {
+        $item = $this->createInventoryItem(['qty' => 5]);
+        $this->createBatch($item, ['initial_qty' => 5, 'remaining_qty' => 5]);
+        $path = tempnam(sys_get_temp_dir(), 'opening-stock-duplicate-');
+        file_put_contents($path, implode("\n", [
+            'item_id,batch_no,received_date,expiry_date,quantity,unit_cost',
+            "{$item->id},OPEN-DUPLICATE,2026-07-01,2026-12-31,5,100.00",
+        ]));
+
+        try {
+            $this->artisan('stock:import-opening', ['file' => $path, '--commit' => true])
+                ->expectsOutputToContain('already has StockBatch records')
+                ->assertFailed();
+
+            $this->assertDatabaseCount('stock_batches', 1);
+        } finally {
+            @unlink($path);
+        }
+    }
 }
