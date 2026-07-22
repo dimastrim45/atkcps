@@ -39,16 +39,16 @@
                             <table class="table">
                                 <thead>
                                     <tr class="text-center">
-                                        <th>Item Name</th>
-                                        <th>Item Group</th>
-                                        <th>UoM</th>
-                                        <th>Price</th>
-                                        <th>Nearest Active Expiry</th>
-                                        <th>Total Available Stock</th>
-                                        <th>Active Batches</th>
-                                        <th>Status</th>
-                                        <th>Create Date</th>
-                                        <th>Update Date</th>
+                                        @include('it_admin.partials.sortable-header', ['column' => 'name', 'label' => 'Item Name'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'item_group', 'label' => 'Item Group'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'uom', 'label' => 'UoM'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'price', 'label' => 'Price'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'nearest_expiry_date', 'label' => 'Nearest Active Expiry'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'available_stock', 'label' => 'Total Available Stock'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'active_batches', 'label' => 'Active Batches'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'status', 'label' => 'Status'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'created_at', 'label' => 'Create Date'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'updated_at', 'label' => 'Update Date'])
                                     </tr>
                                 </thead>
                                 <tbody>

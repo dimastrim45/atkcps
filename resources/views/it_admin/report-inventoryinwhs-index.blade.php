@@ -39,15 +39,15 @@
                             <table class="table">
                                 <thead>
                                     <tr class="text-center">
-                                        <th>Item Name</th>
-                                        <th>UoM</th>
-                                        <th>Nearest Active Expiry</th>
-                                        <th>Active Batches</th>
-                                        <th>In Stock</th>
-                                        <th>Permintaan</th>
-                                        <th>Available</th>
-                                        <th>Item Price Per Uom</th>
-                                        <th>Total</th>
+                                        @include('it_admin.partials.sortable-header', ['column' => 'item_name', 'label' => 'Item Name'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'uom', 'label' => 'UoM'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'nearest_expiry_date', 'label' => 'Nearest Active Expiry'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'active_batches', 'label' => 'Active Batches'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'in_stock', 'label' => 'In Stock'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'permintaan', 'label' => 'Permintaan'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'available', 'label' => 'Available'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'item_price_per_uom', 'label' => 'Item Price Per Uom'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'total', 'label' => 'Total'])
                                     </tr>
                                 </thead>
                                 <tbody>

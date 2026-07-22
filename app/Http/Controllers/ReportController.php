@@ -22,6 +22,7 @@ use App\Exports\MovingAvgReportExport;
 use App\Exports\MovingAvgByItemReportExport;
 use App\Exports\InventoryInWhsReportExport;
 use App\Exports\InventoryBatchReportExport;
+use App\Support\SortsIndexQueries;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\Request;
 use PDF;
@@ -29,6 +30,8 @@ use PDF;
 
 class ReportController extends Controller
 {
+    use SortsIndexQueries;
+
     // show reports pagw
     public function index()
     {
@@ -43,8 +46,12 @@ class ReportController extends Controller
 
 
     // item list report
-    public function itemList(){
-        $items = $this->itemInventorySummaryQuery()->get();
+    public function itemList(Request $request){
+        $items = $this->applyCollectionSort(
+            $this->itemInventorySummaryQuery()->get(),
+            $request,
+            $this->itemReportSortColumns()
+        );
         return view('it_admin.report-item-index', [
             'title' => 'Item List Report',
             'items' => $items,
@@ -67,8 +74,21 @@ class ReportController extends Controller
 
 
     // userlist report
-    public function userList(){
-        $users = User::all();
+    public function userList(Request $request){
+        $users = $this->applyCollectionSort(
+            User::with('plant')->get(),
+            $request,
+            [
+                'id' => 'id',
+                'name' => 'name',
+                'email' => 'email',
+                'branch' => 'plant.name',
+                'department' => 'department',
+                'license' => 'license',
+                'created_at' => 'created_at',
+                'updated_at' => 'updated_at',
+            ]
+        );
         return view('it_admin.report-userlist-index', [
             'title' => 'User List Report',
             'users' => $users,
@@ -97,7 +117,11 @@ class ReportController extends Controller
         $toDate = $request->input('toDate');
 
         // Query the BarangMasuk model to retrieve data within the date range
-        $barangMasuks = BarangMasuk::whereBetween('docdate', [$fromDate, $toDate])->get();
+        $barangMasuks = $this->applyCollectionSort(
+            BarangMasuk::with('item')->whereBetween('docdate', [$fromDate, $toDate])->get(),
+            $request,
+            $this->barangMasukReportSortColumns()
+        );
 
         return view('it_admin.report-bm-bydate-index', [
             'title' => 'BM List By Date Report',
@@ -135,7 +159,11 @@ class ReportController extends Controller
         $toDate = $request->input('toDate');
 
         // Query the Permintaan model to retrieve data within the date range
-        $permintaans = Permintaan::whereBetween('docdate', [$fromDate, $toDate])->get();
+        $permintaans = $this->applyCollectionSort(
+            Permintaan::with(['user', 'item'])->whereBetween('docdate', [$fromDate, $toDate])->get(),
+            $request,
+            $this->permintaanReportSortColumns()
+        );
 
         return view('it_admin.report-permintaan-bydate-index', [
             'title' => 'Permintaan List By Date Report',
@@ -169,7 +197,11 @@ class ReportController extends Controller
         $requester = User::where('id', $requester_id)->first();
 
         /// Query the Permintaan model to retrieve data where user_id matches requester
-        $permintaans = Permintaan::where('user_id', $requester_id)->get();
+        $permintaans = $this->applyCollectionSort(
+            Permintaan::with(['user', 'item'])->where('user_id', $requester_id)->get(),
+            $request,
+            $this->permintaanReportSortColumns()
+        );
 
         if ($permintaans->isEmpty()) {
             // Redirect to 'reports' route with an error message
@@ -212,9 +244,13 @@ class ReportController extends Controller
         $toDate = $request->input('toDate');
 
         // Query the Pengeluaran model to retrieve data within the date range
-        $pengeluarans = Pengeluaran::whereBetween('docdate', [$fromDate, $toDate])
-            ->with(['item', 'requester.plant', 'pengeluaranBatchAllocations.stockBatch'])
-            ->get();
+        $pengeluarans = $this->applyCollectionSort(
+            Pengeluaran::whereBetween('docdate', [$fromDate, $toDate])
+                ->with(['item', 'requester.plant', 'pengeluaranBatchAllocations.stockBatch'])
+                ->get(),
+            $request,
+            $this->pengeluaranReportSortColumns()
+        );
 
         return view('it_admin.report-pengeluaran-bydate-index', [
             'title' => 'Pengeluaran List By Date Report',
@@ -250,9 +286,13 @@ class ReportController extends Controller
         // $requester = User::where('id', $requester_id)->first();
 
         /// Query the Pengeluaran model to retrieve data where user_id matches requester
-        $pengeluarans = Pengeluaran::where('requester_id', $requester_id)
-            ->with(['item', 'requester.plant', 'pengeluaranBatchAllocations.stockBatch'])
-            ->get();
+        $pengeluarans = $this->applyCollectionSort(
+            Pengeluaran::where('requester_id', $requester_id)
+                ->with(['item', 'requester.plant', 'pengeluaranBatchAllocations.stockBatch'])
+                ->get(),
+            $request,
+            $this->pengeluaranReportSortColumns()
+        );
 
         if ($pengeluarans->isEmpty()) {
             // Redirect to 'reports' route with an error message
@@ -293,7 +333,11 @@ class ReportController extends Controller
         $toDate = $request->input('toDate');
 
         // Query the Selisih model to retrieve data within the date range
-        $selisihs = Selisih::whereBetween('docdate', [$fromDate, $toDate])->get();
+        $selisihs = $this->applyCollectionSort(
+            Selisih::with('item')->whereBetween('docdate', [$fromDate, $toDate])->get(),
+            $request,
+            $this->selisihReportSortColumns()
+        );
 
         return view('it_admin.report-selisih-bydate-index', [
             'title' => 'Selisih List By Date Report',
@@ -323,10 +367,11 @@ class ReportController extends Controller
     }
 
     // Minimum Qty Item report
-    public function minimumQty(){
+    public function minimumQty(Request $request){
         $items = $this->itemInventorySummaryQuery()
             ->get()
             ->filter(fn (Item $item) => (int) ($item->available_stock ?? 0) <= (int) $item->min_qty);
+        $items = $this->applyCollectionSort($items, $request, $this->itemReportSortColumns());
         return view('it_admin.report-minimumqty-index', [
             'title' => 'Minimum Qty Report',
             'items' => $items,
@@ -338,10 +383,16 @@ class ReportController extends Controller
     }
 
     // Moving Avergage report
-    public function movingAvg(){
+    public function movingAvg(Request $request){
         $movingavgs = MovingAverage::orderBy('itemSaldo_id')
-        ->orderBy('created_at', 'asc') // Add this line for sorting
-        ->get();
+            ->orderBy('created_at', 'asc')
+            ->with('item')
+            ->get();
+        $movingavgs = $this->applyCollectionSort(
+            $movingavgs,
+            $request,
+            $this->movingAverageReportSortColumns()
+        );
         return view('it_admin.report-movingavg-index', [
             'title' => 'Minimum Qty Report',
             'movingavgs' => $movingavgs,
@@ -353,10 +404,26 @@ class ReportController extends Controller
     }
 
     // inventory in warehouse report
-    public function inventoryInWhs() {
+    public function inventoryInWhs(Request $request) {
+        $inventoryData = $this->applyCollectionSort(
+            collect($this->inventoryInWhsData()),
+            $request,
+            [
+                'item_name' => 'item_name',
+                'uom' => 'uom',
+                'nearest_expiry_date' => 'nearest_expiry_date',
+                'active_batches' => 'active_batches',
+                'in_stock' => 'in_stock',
+                'permintaan' => 'permintaan',
+                'available' => 'available',
+                'item_price_per_uom' => 'item_price_per_uom',
+                'total' => 'total',
+            ]
+        );
+
         return view('it_admin.report-inventoryinwhs-index', [
             'title' => 'Inventory in Warehouse',
-            'inventoryData' => $this->inventoryInWhsData(),
+            'inventoryData' => $inventoryData,
         ]);
     }
 
@@ -426,11 +493,30 @@ class ReportController extends Controller
         return $inventoryData;
     }
 
-    public function inventoryBatch()
+    public function inventoryBatch(Request $request)
     {
+        $inventoryBatches = $this->applyCollectionSort(
+            collect($this->inventoryBatchData()),
+            $request,
+            [
+                'item_name' => 'item_name',
+                'item_group' => 'item_group',
+                'uom' => 'uom',
+                'batch_no' => 'batch_no',
+                'source' => 'source',
+                'received_date' => 'received_date',
+                'expiry_date' => 'expiry_date',
+                'initial_qty' => 'initial_qty',
+                'remaining_qty' => 'remaining_qty',
+                'unit_cost' => 'unit_cost',
+                'batch_value' => 'batch_value',
+                'status' => 'status',
+            ]
+        );
+
         return view('it_admin.report-inventory-batch-index', [
             'title' => 'Inventory Batch Report',
-            'inventoryBatches' => $this->inventoryBatchData(),
+            'inventoryBatches' => $inventoryBatches,
         ]);
     }
 
@@ -507,8 +593,14 @@ class ReportController extends Controller
 
         // Query the MovingAverage records based on the item ID and order by created_at in descending order
         $movingavgs = MovingAverage::where('itemSaldo_id', $item_id)
-        ->orderBy('created_at', 'asc') // Add this line for sorting
-        ->get();
+            ->orderBy('created_at', 'asc')
+            ->with('item')
+            ->get();
+        $movingavgs = $this->applyCollectionSort(
+            $movingavgs,
+            $request,
+            $this->movingAverageReportSortColumns()
+        );
 
         return view('it_admin.report-movingavg-byitem-index', [
             'title' => 'Minimum Qty Report',
@@ -518,5 +610,106 @@ class ReportController extends Controller
     public function exportToExcelMovingAvgByItem()
     {
         return Excel::download(new MovingAvgByItemReportExport, 'MovingAverageByItem.xlsx');
+    }
+
+    private function itemReportSortColumns(): array
+    {
+        return [
+            'id' => 'id',
+            'name' => 'name',
+            'item_group' => 'itemgroup.code',
+            'uom' => 'uom',
+            'price' => 'price',
+            'nearest_expiry_date' => 'nearest_expiry_date',
+            'available_stock' => 'available_stock',
+            'active_batches' => 'active_batches_count',
+            'min_qty' => 'min_qty',
+            'status' => 'status',
+            'created_at' => 'created_at',
+            'updated_at' => 'updated_at',
+        ];
+    }
+
+    private function barangMasukReportSortColumns(): array
+    {
+        return [
+            'id' => 'id',
+            'docnum' => 'docnum',
+            'docdate' => 'docdate',
+            'item' => 'item.name',
+            'qty' => 'qty',
+            'expdate' => 'expdate',
+            'price' => 'price',
+            'admin' => 'admin',
+            'po_docnum' => 'po_docnum',
+            'remarks' => 'remarks',
+        ];
+    }
+
+    private function permintaanReportSortColumns(): array
+    {
+        return [
+            'id' => 'id',
+            'docnum' => 'docnum',
+            'requester' => 'user.name',
+            'docdate' => 'docdate',
+            'duedate' => 'duedate',
+            'item' => 'item.name',
+            'qty' => 'qty',
+            'openqty' => 'openqty',
+            'price' => 'price',
+            'remarks' => 'remarks',
+        ];
+    }
+
+    private function pengeluaranReportSortColumns(): array
+    {
+        return [
+            'id' => 'id',
+            'docnum' => 'docnum',
+            'status' => 'status',
+            'admin' => 'admin',
+            'requester' => 'requester_name',
+            'branch' => 'requester.plant.name',
+            'docdate' => 'docdate',
+            'item' => 'item.name',
+            'qty' => 'qty',
+            'allocated_batches' => 'allocated_batch_summary',
+            'price' => 'price',
+            'remarks' => 'remarks',
+        ];
+    }
+
+    private function selisihReportSortColumns(): array
+    {
+        return [
+            'id' => 'id',
+            'docnum' => 'docnum',
+            'status' => 'status',
+            'admin' => 'admin',
+            'docdate' => 'docdate',
+            'item' => 'item.name',
+            'qty' => 'qty',
+            'remarks' => 'remarks',
+        ];
+    }
+
+    private function movingAverageReportSortColumns(): array
+    {
+        return [
+            'item' => 'item.name',
+            'qty_in' => 'qtyIn',
+            'total_in' => 'totalIn',
+            'doctype_in' => 'DocTypeIn',
+            'docnum_in' => 'DocNumIn',
+            'qty_out' => 'qtyOut',
+            'total_out' => 'totalOut',
+            'doctype_out' => 'DocTypeOut',
+            'docnum_out' => 'DocNumOut',
+            'qty_saldo' => 'qtySaldo',
+            'total_saldo' => 'totalSaldo',
+            'date' => 'docdate',
+            'time' => 'created_at',
+        ];
     }
 }

@@ -43,16 +43,16 @@
                             <table class="table">
                                 <thead>
                                     <tr class="text-center">
-                                        <th>No</th>
-                                        <th>Nomor Barang Masuk</th>
-                                        <th>Doc. Date</th>
-                                        <th>Item</th>
-                                        <th>Qty</th>
-                                        <th>Exp Date</th>
-                                        <th>Price</th>
-                                        <th>Admin</th>
-                                        <th>Nomor PO</th>
-                                        <th>Remarks</th>
+                                        @include('it_admin.partials.sortable-header', ['column' => 'id', 'label' => 'No'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'docnum', 'label' => 'Nomor Barang Masuk'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'docdate', 'label' => 'Doc. Date'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'item', 'label' => 'Item'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'qty', 'label' => 'Qty'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'expdate', 'label' => 'Exp Date'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'price', 'label' => 'Price'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'admin', 'label' => 'Admin'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'po_docnum', 'label' => 'Nomor PO'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'remarks', 'label' => 'Remarks'])
                                     </tr>
                                 </thead>
                                 <tbody>

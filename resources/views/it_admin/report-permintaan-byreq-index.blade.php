@@ -40,16 +40,16 @@
                             <table class="table">
                                 <thead>
                                     <tr class="text-center">
-                                        <th>No</th>
-                                        <th>Request Number</th>
-                                        <th>Requester</th>
-                                        <th>Doc. Date</th>
-                                        <th>Due Date</th>
-                                        <th>Item</th>
-                                        <th>Qty</th>
-                                        <th>Open Qty</th>
-                                        <th>Price</th>
-                                        <th>Remarks</th>
+                                        @include('it_admin.partials.sortable-header', ['column' => 'id', 'label' => 'No'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'docnum', 'label' => 'Request Number'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'requester', 'label' => 'Requester'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'docdate', 'label' => 'Doc. Date'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'duedate', 'label' => 'Due Date'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'item', 'label' => 'Item'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'qty', 'label' => 'Qty'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'openqty', 'label' => 'Open Qty'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'price', 'label' => 'Price'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'remarks', 'label' => 'Remarks'])
                                     </tr>
                                 </thead>
                                 <tbody>

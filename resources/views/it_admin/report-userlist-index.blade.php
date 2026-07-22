@@ -39,14 +39,14 @@
                             <table class="table">
                                 <thead>
                                     <tr class="text-center">
-                                        <th>No</th>
-                                        <th>Name</th>
-                                        <th>Email</th>
-                                        <th>Branch</th>
-                                        <th>Department</th>
-                                        <th>License</th>
-                                        <th>Create Date</th>
-                                        <th>Update Date</th>
+                                        @include('it_admin.partials.sortable-header', ['column' => 'id', 'label' => 'No'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'name', 'label' => 'Name'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'email', 'label' => 'Email'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'branch', 'label' => 'Branch'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'department', 'label' => 'Department'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'license', 'label' => 'License'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'created_at', 'label' => 'Create Date'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'updated_at', 'label' => 'Update Date'])
                                     </tr>
                                 </thead>
                                 <tbody>

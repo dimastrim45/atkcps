@@ -39,19 +39,19 @@
                             <table class="table">
                                 <thead>
                                     <tr class="text-center">
-                                        <th>Item Name</th>
-                                        <th>Qty In</th>
-                                        <th>Total In</th>
-                                        <th>DocType In</th>
-                                        <th>DocNum In</th>
-                                        <th>Qty Out</th>
-                                        <th>Total Out</th>
-                                        <th>DocType Out</th>
-                                        <th>DocNum Out</th>
-                                        <th>Qty Saldo</th>
-                                        <th>Total Saldo</th>
-                                        <th>Date</th>
-                                        <th>Time</th>
+                                        @include('it_admin.partials.sortable-header', ['column' => 'item', 'label' => 'Item Name'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'qty_in', 'label' => 'Qty In'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'total_in', 'label' => 'Total In'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'doctype_in', 'label' => 'DocType In'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'docnum_in', 'label' => 'DocNum In'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'qty_out', 'label' => 'Qty Out'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'total_out', 'label' => 'Total Out'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'doctype_out', 'label' => 'DocType Out'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'docnum_out', 'label' => 'DocNum Out'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'qty_saldo', 'label' => 'Qty Saldo'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'total_saldo', 'label' => 'Total Saldo'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'date', 'label' => 'Date'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'time', 'label' => 'Time'])
                                     </tr>
                                 </thead>
                                 <tbody>

@@ -42,17 +42,17 @@
                             <table class="table">
                                 <thead>
                                     <tr class="text-center">
-                                        <th>No</th>
-                                        <th>Doc. Number</th>
-                                        <th>Requester</th>
-                                        <th>Branch</th>
-                                        <th>Doc. Date</th>
-                                        <th>Admin</th>
-                                        <th>Item</th>
-                                        <th>Qty</th>
-                                        <th>Allocated Batches</th>
-                                        <th>Price</th>
-                                        <th>Remarks</th>
+                                        @include('it_admin.partials.sortable-header', ['column' => 'id', 'label' => 'No'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'docnum', 'label' => 'Doc. Number'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'requester', 'label' => 'Requester'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'branch', 'label' => 'Branch'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'docdate', 'label' => 'Doc. Date'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'admin', 'label' => 'Admin'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'item', 'label' => 'Item'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'qty', 'label' => 'Qty'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'allocated_batches', 'label' => 'Allocated Batches'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'price', 'label' => 'Price'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'remarks', 'label' => 'Remarks'])
                                     </tr>
                                 </thead>
                                 <tbody>

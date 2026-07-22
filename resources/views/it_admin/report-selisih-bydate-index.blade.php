@@ -43,14 +43,14 @@
                             <table class="table">
                                 <thead>
                                     <tr class="text-center">
-                                        <th>No</th>
-                                        <th>Doc. Number</th>
-                                        <th>Status</th>
-                                        <th>Admin</th>
-                                        <th>Doc. Date</th>
-                                        <th>Item</th>
-                                        <th>Qty</th>
-                                        <th>Remarks</th>
+                                        @include('it_admin.partials.sortable-header', ['column' => 'id', 'label' => 'No'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'docnum', 'label' => 'Doc. Number'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'status', 'label' => 'Status'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'admin', 'label' => 'Admin'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'docdate', 'label' => 'Doc. Date'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'item', 'label' => 'Item'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'qty', 'label' => 'Qty'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'remarks', 'label' => 'Remarks'])
                                     </tr>
                                 </thead>
                                 <tbody>
