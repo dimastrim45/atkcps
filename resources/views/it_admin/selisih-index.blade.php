@@ -53,11 +53,11 @@
                             <table class="table">
                                 <thead>
                                     <tr class="text-center">
-                                        <th>Document Number</th>
-                                        <th>Document Date</th>
-                                        <th>Admin</th>
-                                        <th>Remarks</th>
-                                        <th>Status</th>
+                                        @include('it_admin.partials.sortable-header', ['column' => 'docnum', 'label' => 'Document Number'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'docdate', 'label' => 'Document Date'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'admin', 'label' => 'Admin'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'remarks', 'label' => 'Remarks'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'status', 'label' => 'Status'])
                                         @if (in_array(auth()->user()->license, ['administrator', 'manager']))
                                             <th>Action</th>
                                         @endif

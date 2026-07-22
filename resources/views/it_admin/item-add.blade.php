@@ -80,32 +80,15 @@
 
                                 <label for="">Price</label>
                                 <div class="input-group mb-4">
-                                    <input type="text" name="price"
+                                    <input type="number" name="price" step="0.01" min="0"
                                         class="form-control @error('price') is-invalid @enderror"
-                                        placeholder="{{ __('Price') }}" required>
+                                        placeholder="{{ __('Price') }}" value="{{ old('price') }}">
                                     <div class="input-group-append">
                                         <div class="input-group-text">
                                             <span class="fas bi bi-currency-dollar"></span>
                                         </div>
                                     </div>
                                     @error('price')
-                                        <span class="error invalid-feedback">
-                                            {{ $message }}
-                                        </span>
-                                    @enderror
-                                </div>
-
-                                <label for="">Legacy Expired Date (not used for FEFO)</label>
-                                <div class="input-group mb-4">
-                                    <input type="date" name="expdate"
-                                        class="form-control @error('expdate') is-invalid @enderror"
-                                        placeholder="{{ __('Expdate') }}">
-                                    <div class="input-group-append">
-                                        <div class="input-group-text">
-                                            <span class="fas fa-envelope"></span>
-                                        </div>
-                                    </div>
-                                    @error('expdate')
                                         <span class="error invalid-feedback">
                                             {{ $message }}
                                         </span>

@@ -92,12 +92,12 @@
                             <table class="table">
                                 <thead>
                                     <tr class="text-center">
-                                        <th>Nomor Pengeluaran</th>
-                                        <th>Admin</th>
-                                        <th>Requester</th>
-                                        <th>Document Date</th>
-                                        <th>Branch</th>
-                                        <th>Status</th>
+                                        @include('it_admin.partials.sortable-header', ['column' => 'docnum', 'label' => 'Nomor Pengeluaran'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'admin', 'label' => 'Admin'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'requester', 'label' => 'Requester'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'docdate', 'label' => 'Document Date'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'branch', 'label' => 'Branch'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'status', 'label' => 'Status'])
                                         @if (auth()->user()->license !== 'staff')
                                             <th>Action</th>
                                         @endif

@@ -16,30 +16,52 @@ use Illuminate\Validation\ValidationException;
 use Carbon\Carbon;
 use App\Http\Requests\StorePengeluaranRequest;
 use App\Http\Requests\UpdatePengeluaranRequest;
+use App\Models\Plant;
+use App\Support\SortsIndexQueries;
 
 
 class PengeluaranController extends Controller
 {
+    use SortsIndexQueries;
+
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         $user = auth()->user();
         if ($user->license !== 'staff') {
-            $pengeluarans = Pengeluaran::whereIn('id', function($query) {
+            $query = Pengeluaran::whereIn('id', function($query) {
                 $query->selectRaw('MIN(id)')
                     ->from('pengeluarans')
                     ->groupBy('docnum');
-            })->paginate(20);
+            });
         } else {
-            $pengeluarans = Pengeluaran::whereIn('id', function($query) use ($user) {
+            $query = Pengeluaran::whereIn('id', function($query) use ($user) {
                 $query->selectRaw('MIN(id)')
                     ->from('pengeluarans')
                     ->where('requester_id', $user->id)
                     ->groupBy('docnum');
-            })->paginate(20);
+            });
         }
+
+        $query->with('requester.plant');
+        $this->applyIndexSort($query, $request, [
+            'id' => 'pengeluarans.id',
+            'docnum' => 'pengeluarans.docnum',
+            'admin' => 'pengeluarans.admin',
+            'requester' => 'pengeluarans.requester_name',
+            'docdate' => 'pengeluarans.docdate',
+            'branch' => fn ($query, $direction) => $query->orderBy(
+                Plant::select('plants.name')
+                    ->join('users', 'users.plant_id', '=', 'plants.id')
+                    ->whereColumn('users.id', 'pengeluarans.requester_id')
+                    ->limit(1),
+                $direction
+            ),
+            'status' => 'pengeluarans.status',
+        ]);
+        $pengeluarans = $query->paginate(20)->withQueryString();
 
         return view('it_admin.pengeluaran-index', [
             'title' => 'pengeluarans',

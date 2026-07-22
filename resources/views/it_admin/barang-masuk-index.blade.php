@@ -63,12 +63,12 @@
                             <table class="table">
                                 <thead>
                                     <tr class="text-center">
-                                        <th>Nomor Barang Masuk</th>
-                                        <th>Admin</th>
-                                        <th>Nomor PO</th>
-                                        <th>Date</th>
-                                        <th>Status</th>
-                                        <th>Remarks</th>
+                                        @include('it_admin.partials.sortable-header', ['column' => 'docnum', 'label' => 'Nomor Barang Masuk'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'admin', 'label' => 'Admin'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'po_docnum', 'label' => 'Nomor PO'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'docdate', 'label' => 'Date'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'status', 'label' => 'Status'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'remarks', 'label' => 'Remarks'])
                                         <th>Action</th>
                                     </tr>
                                 </thead>

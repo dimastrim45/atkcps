@@ -12,19 +12,32 @@ use App\Http\Requests\UpdateBarangMasukRequest;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use App\Support\SortsIndexQueries;
 
 class BarangMasukController extends Controller
 {
+    use SortsIndexQueries;
+
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $barangmasuks = $barangmasuks = BarangMasuk::whereIn('id', function($query) {
+        $query = BarangMasuk::whereIn('id', function($query) {
             $query->selectRaw('MIN(id)')
                 ->from('barang_masuks')
                 ->groupBy('docnum');
-        })->paginate(20);
+        });
+        $this->applyIndexSort($query, $request, [
+            'id' => 'barang_masuks.id',
+            'docnum' => 'barang_masuks.docnum',
+            'admin' => 'barang_masuks.admin',
+            'po_docnum' => 'barang_masuks.po_docnum',
+            'docdate' => 'barang_masuks.docdate',
+            'status' => 'barang_masuks.status',
+            'remarks' => 'barang_masuks.remarks',
+        ]);
+        $barangmasuks = $query->paginate(20)->withQueryString();
         
         return view('it_admin.barang-masuk-index', [
             'title' => 'barangmasuks',

@@ -69,7 +69,7 @@
                         <td>{{ $item->name }}</td>
                         <td>{{ $item->itemgroup->code }}</td>
                         <td>{{ $item->uom }}</td>
-                        <td>{{ $item->price }}</td>
+                        <td>{{ $item->price !== null ? number_format($item->price, 2, '.', ',') : '-' }}</td>
                         <td>{{ $item->nearest_expiry_date ?? '-' }}</td>
                         <td>{{ (int) ($item->available_stock ?? 0) }}</td>
                         <td>{{ (int) $item->active_batches_count }}</td>

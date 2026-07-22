@@ -10,17 +10,36 @@ use App\Http\Requests\UpdateItemRequest;
 use Illuminate\Support\Facades\DB;
 use App\Imports\ItemImport;
 use Maatwebsite\Excel\Facades\Excel;
+use App\Support\SortsIndexQueries;
 // use Carbon\Carbon;
 // use Illuminate\Pagination\Paginator;
 
 class ItemController extends Controller
 {
+    use SortsIndexQueries;
+
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $items = $this->inventorySummaryQuery()->paginate(20);
+        $query = $this->inventorySummaryQuery();
+        $this->applyIndexSort($query, $request, [
+            'id' => 'items.id',
+            'name' => 'items.name',
+            'item_group' => fn ($query, $direction) => $query->orderBy(
+                ItemGroup::select('code')->whereColumn('item_groups.id', 'items.itemgroup_id'),
+                $direction
+            ),
+            'uom' => 'items.uom',
+            'price' => 'items.price',
+            'nearest_expiry' => 'nearest_expiry_date',
+            'available_stock' => 'available_stock',
+            'active_batches' => 'active_batches_count',
+            'min_qty' => 'items.min_qty',
+            'status' => 'items.status',
+        ]);
+        $items = $query->paginate(20)->withQueryString();
         $itemgroups = ItemGroup::all();
 
         return view('it_admin.items',[
@@ -51,6 +70,7 @@ class ItemController extends Controller
         // dd($request);
         // Validate the request data using the StoreItemRequest validation rules
         $validatedData = $request->validated();
+        $validatedData['price'] = $validatedData['price'] ?? 0;
 
         // Create a new Item record using the validated data
         Item::create($validatedData);

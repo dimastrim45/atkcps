@@ -19,8 +19,7 @@ class StoreItemRequest extends FormRequest
             'name' => ['required', 'string', 'max:255', Rule::unique('items', 'name')],
             'min_qty' => ['nullable', 'integer'],
             'uom' => ['required'],
-            'price' => ['required'],
-            'expdate' => ['nullable'],
+            'price' => ['nullable', 'decimal:0,2', 'min:0'],
             'status' => ['required'],
             'itemgroup_id' => ['required'],
         ];

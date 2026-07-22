@@ -62,7 +62,7 @@
                     <td>{{ $item['in_stock'] }}</td>
                     <td>{{ $item['permintaan'] }}</td>
                     <td>{{ $item['available'] }}</td>
-                    <td>{{ number_format($item['item_price_per_uom'], 2, '.', ',') }}</td>
+                    <td>{{ $item['item_price_per_uom'] !== null ? number_format($item['item_price_per_uom'], 2, '.', ',') : '-' }}</td>
                     <td>{{ number_format($item['total'], 2, '.', ',') }}</td>
                 </tr>
             @endforeach

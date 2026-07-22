@@ -10,28 +10,50 @@ use App\Http\Requests\UpdatePermintaanRequest;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Plant;
+use App\Support\SortsIndexQueries;
 
 class PermintaanController extends Controller
 {
+    use SortsIndexQueries;
+
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         if (auth()->user()->license !== 'staff') {
-            $permintaans = Permintaan::whereIn('id', function($query) {
+            $query = Permintaan::whereIn('id', function($query) {
                 $query->selectRaw('MIN(id)')
                     ->from('permintaans')
                     ->groupBy('docnum');
-            })->paginate(20);
+            });
         } else {
-            $permintaans = Permintaan::whereIn('id', function($query) {
+            $query = Permintaan::whereIn('id', function($query) {
                 $query->selectRaw('MIN(id)')
                     ->from('permintaans')
                     ->where('user_id', auth()->user()->id) // Use ->where to filter by user_id
                     ->groupBy('docnum');
-            })->paginate(20);
+            });
         }
+
+        $query->with('user.plant');
+        $this->applyIndexSort($query, $request, [
+            'id' => 'permintaans.id',
+            'docnum' => 'permintaans.docnum',
+            'requester' => 'permintaans.requester',
+            'docdate' => 'permintaans.docdate',
+            'duedate' => 'permintaans.duedate',
+            'branch' => fn ($query, $direction) => $query->orderBy(
+                Plant::select('plants.name')
+                    ->join('users', 'users.plant_id', '=', 'plants.id')
+                    ->whereColumn('users.id', 'permintaans.user_id')
+                    ->limit(1),
+                $direction
+            ),
+            'status' => 'permintaans.status',
+        ]);
+        $permintaans = $query->paginate(20)->withQueryString();
 
         return view('it_admin.permintaan-index', [
             'title' => 'permintaans',

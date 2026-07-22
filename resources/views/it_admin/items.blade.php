@@ -97,15 +97,15 @@
                             <table class="table" id="myTable">
                                 <thead>
                                     <tr class="text-center">
-                                        <th>Item Name</th>
-                                        <th>Item Group</th>
-                                        <th>UoM</th>
-                                        <th>Price</th>
-                                        <th>Nearest Active Expiry</th>
-                                        <th>Total Available Stock</th>
-                                        <th>Active Batches</th>
-                                        <th>Min. Qty</th>
-                                        <th>Status</th>
+                                        @include('it_admin.partials.sortable-header', ['column' => 'name', 'label' => 'Item Name'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'item_group', 'label' => 'Item Group'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'uom', 'label' => 'UoM'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'price', 'label' => 'Price'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'nearest_expiry', 'label' => 'Nearest Active Expiry'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'available_stock', 'label' => 'Total Available Stock'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'active_batches', 'label' => 'Active Batches'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'min_qty', 'label' => 'Min. Qty'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'status', 'label' => 'Status'])
                                         @if (in_array(auth()->user()->license, ['administrator', 'hradmin']))
                                             <th>Action</th>
                                         @endif

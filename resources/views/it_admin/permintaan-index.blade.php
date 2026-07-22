@@ -66,12 +66,12 @@
                             <table class="table">
                                 <thead>
                                     <tr class="text-center">
-                                        <th>Request Number</th>
-                                        <th>Requester</th>
-                                        <th>Request Date</th>
-                                        <th>Due Date</th>
-                                        <th>Branch</th>
-                                        <th>Status</th>
+                                        @include('it_admin.partials.sortable-header', ['column' => 'docnum', 'label' => 'Request Number'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'requester', 'label' => 'Requester'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'docdate', 'label' => 'Request Date'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'duedate', 'label' => 'Due Date'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'branch', 'label' => 'Branch'])
+                                        @include('it_admin.partials.sortable-header', ['column' => 'status', 'label' => 'Status'])
                                         @if (auth()->user()->license !== 'staff')
                                             <th>Action</th>
                                         @endif

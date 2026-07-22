@@ -14,14 +14,14 @@
                     <table class="table table-striped text-center">
                         <thead>
                             <tr>
-                                <th>Item</th>
-                                <th>Batch Number</th>
-                                <th>Barang Masuk / Source</th>
-                                <th>Received Date</th>
-                                <th>Expiry Date</th>
-                                <th>Initial Qty</th>
-                                <th>Remaining Qty</th>
-                                <th>Status</th>
+                                @include('it_admin.partials.sortable-header', ['column' => 'item', 'label' => 'Item'])
+                                @include('it_admin.partials.sortable-header', ['column' => 'batch_no', 'label' => 'Batch Number'])
+                                @include('it_admin.partials.sortable-header', ['column' => 'source', 'label' => 'Barang Masuk / Source'])
+                                @include('it_admin.partials.sortable-header', ['column' => 'received_date', 'label' => 'Received Date'])
+                                @include('it_admin.partials.sortable-header', ['column' => 'expiry_date', 'label' => 'Expiry Date'])
+                                @include('it_admin.partials.sortable-header', ['column' => 'initial_qty', 'label' => 'Initial Qty'])
+                                @include('it_admin.partials.sortable-header', ['column' => 'remaining_qty', 'label' => 'Remaining Qty'])
+                                @include('it_admin.partials.sortable-header', ['column' => 'status', 'label' => 'Status'])
                             </tr>
                         </thead>
                         <tbody>

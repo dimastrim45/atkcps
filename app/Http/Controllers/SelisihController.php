@@ -15,19 +15,31 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use App\Support\SortsIndexQueries;
 
 class SelisihController extends Controller
 {
+    use SortsIndexQueries;
+
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $selisihs = $selisihs = Selisih::whereIn('id', function($query) {
+        $query = Selisih::whereIn('id', function($query) {
             $query->selectRaw('MIN(id)')
                 ->from('selisihs')
                 ->groupBy('docnum');
-        })->paginate(20);
+        });
+        $this->applyIndexSort($query, $request, [
+            'id' => 'selisihs.id',
+            'docnum' => 'selisihs.docnum',
+            'docdate' => 'selisihs.docdate',
+            'admin' => 'selisihs.admin',
+            'remarks' => 'selisihs.remarks',
+            'status' => 'selisihs.status',
+        ]);
+        $selisihs = $query->paginate(20)->withQueryString();
         
         return view('it_admin.selisih-index', [
             'title' => 'selisihs',
