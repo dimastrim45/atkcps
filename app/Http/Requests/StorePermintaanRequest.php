@@ -26,7 +26,14 @@ class StorePermintaanRequest extends FormRequest
             'qty.*'       => 'required|integer|min:1',
             'price.*'     => 'required|numeric|min:0',
             'remarks'     => 'required|string|max:255',
-            'duedate.*'   => 'required|date|future_or_today',
+            'duedate'     => ['required', 'date', 'after_or_equal:today'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'duedate.after_or_equal' => 'The due date has already passed. Please enter today or a future date.',
         ];
     }
 }

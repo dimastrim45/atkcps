@@ -33,7 +33,14 @@
                                 @csrf
                                 <div class="row pl-2 m-2">
                                     {{ 'Due Date' }}
-                                    <input type="date" class="ml-2" name="duedate">
+                                    <input type="date" class="ml-2 @error('duedate') is-invalid @enderror"
+                                        name="duedate" min="{{ now()->toDateString() }}" value="{{ old('duedate') }}"
+                                        required>
+                                    @error('duedate')
+                                        <div class="invalid-feedback d-block ml-2">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
                                 </div>
                                 <table class="table" id="thetable">
                                     <thead>
