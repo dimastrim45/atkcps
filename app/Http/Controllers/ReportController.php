@@ -19,6 +19,7 @@ use App\Exports\SelisihByDateReportExport;
 use App\Exports\MinimumQtyReportExport;
 use App\Exports\MovingAvgReportExport;
 use App\Exports\MovingAvgByItemReportExport;
+use App\Exports\InventoryInWhsReportExport;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\Request;
 use PDF;
@@ -345,6 +346,33 @@ class ReportController extends Controller
 
     // inventory in warehouse report
     public function inventoryInWhs() {
+        return view('it_admin.report-inventoryinwhs-index', [
+            'title' => 'Inventory in Warehouse',
+            'inventoryData' => $this->inventoryInWhsData(),
+        ]);
+    }
+
+    public function inventoryInWhs_print_pdf()
+    {
+        $pdf = PDF::loadview('it_admin.report-inventoryinwhs-pdf', [
+            'title' => 'Inventory in Warehouse',
+            'inventoryData' => $this->inventoryInWhsData(),
+        ])->setOptions(['defaultFont' => 'sans-serif'])
+            ->setPaper('a4', 'landscape');
+
+        return $pdf->stream();
+    }
+
+    public function exportToExcelInventoryInWhs()
+    {
+        return Excel::download(
+            new InventoryInWhsReportExport($this->inventoryInWhsData()),
+            'InventoryInWarehouse.xlsx'
+        );
+    }
+
+    private function inventoryInWhsData(): array
+    {
         // Retrieve a list of all items
         $items = Item::all();
     
@@ -373,24 +401,20 @@ class ReportController extends Controller
             $inventoryItemData = [
                 'item_name' => $item->name,
                 'uom' => $item->uom,
+                'expired_date' => $item->expdate,
                 'in_stock' => $item->qty,
                 'permintaan' => $totalPermintaan,
                 'pengeluaran_barang' => $totalPengeluaran,
                 'available' => $available,
-                'item_price_per_uom' => number_format($item->price, 2, '.', ','),
-                'total' => number_format($totalValue, 2, '.', ','),
+                'item_price_per_uom' => $item->price,
+                'total' => $totalValue,
             ];
     
             // Add the item's inventory data to the inventoryData array
             $inventoryData[] = $inventoryItemData;
         }
 
-        // dd($inventoryData);
-    
-        return view('it_admin.report-inventoryinwhs-index', [
-            'title' => 'Inventory in Warehouse',
-            'inventoryData' => $inventoryData,
-        ]);
+        return $inventoryData;
     }
 
     // Moving Avergage report

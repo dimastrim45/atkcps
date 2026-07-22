@@ -10,12 +10,12 @@
                 </div>
                 <div class="col-sm-6 float-right text-right">
                     <div class=" pr-3 ">
-                        <a href="{{ route('itemlist-report.print-pdf') }}" target="_blank"><button type="button"
+                        <a href="{{ route('inventoryinwhs-report.print-pdf') }}" target="_blank"><button type="button"
                                 class="btn btn-primary" data-toggle="button" aria-pressed="false" autocomplete="off">
                                 <i class="bi bi-printer pr-1"></i>
                                 Print
                             </button></a>
-                        <a href="{{ route('itemlist-report.export-excel') }}" target="_blank">
+                        <a href="{{ route('inventoryinwhs-report.export-excel') }}" target="_blank">
                             <button type="button" class="btn btn-primary" data-toggle="button" aria-pressed="false"
                                 autocomplete="off">
                                 <i class="bi bi-printer pr-1"></i>
@@ -41,6 +41,7 @@
                                     <tr class="text-center">
                                         <th>Item Name</th>
                                         <th>UoM</th>
+                                        <th>Expired Date</th>
                                         <th>In Stock</th>
                                         <th>Permintaan</th>
                                         <th>Available</th>
@@ -53,11 +54,12 @@
                                         <tr class="text-center">
                                             <td>{{ $item['item_name'] }}</td>
                                             <td>{{ $item['uom'] }}</td>
+                                            <td>{{ $item['expired_date'] }}</td>
                                             <td>{{ $item['in_stock'] }}</td>
                                             <td>{{ $item['permintaan'] }}</td>
                                             <td>{{ $item['available'] }}</td>
-                                            <td>{{ $item['item_price_per_uom'] }}</td>
-                                            <td>{{ $item['total'] }}</td>
+                                            <td>{{ number_format($item['item_price_per_uom'], 2, '.', ',') }}</td>
+                                            <td>{{ number_format($item['total'], 2, '.', ',') }}</td>
                                         </tr>
                                     @endforeach
                                 </tbody>
