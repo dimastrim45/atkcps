@@ -62,8 +62,7 @@
                                 <label for="">Unit of Measurement</label>
                                 <div class="input-group mb-4">
                                     <select type="text" name="uom"
-                                        class="form-control @error('uom') is-invalid @enderror"
-                                        placeholder="{{ __('UoM') }}" value="{{ old('uom', $item->uom) }}" required>
+                                        class="form-control" disabled aria-disabled="true">
                                         <option value="PCS" {{ $item->uom == 'PCS' ? 'selected' : '' }}>PCS</option>
                                         <option value="KG" {{ $item->uom == 'KG' ? 'selected' : '' }}>Kilogram</option>
                                         <option value="G" {{ $item->uom == 'G' ? 'selected' : '' }}>Gram</option>
@@ -74,16 +73,11 @@
                                             <span class="fas fa-envelope"></span>
                                         </div>
                                     </div>
-                                    @error('uom')
-                                        <span class="error invalid-feedback">
-                                            {{ $message }}
-                                        </span>
-                                    @enderror
                                 </div>
 
                                 <label for="">Price</label>
                                 <div class="input-group mb-4">
-                                    <input type="text" name="price"
+                                    <input type="number" name="price" step="0.01"
                                         class="form-control @error('price') is-invalid @enderror"
                                         placeholder="{{ __('Price') }}" value="{{ old('price', $item->price) }}"
                                         required>
