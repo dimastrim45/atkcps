@@ -8,6 +8,7 @@ use App\Models\Permintaan;
 use App\Models\Pengeluaran;
 use App\Models\Selisih;
 use App\Models\MovingAverage;
+use App\Models\StockBatch;
 use App\Exports\ItemListReportExport;
 use App\Exports\UserListReportExport;
 use App\Exports\BMByDateReportExport;
@@ -20,6 +21,7 @@ use App\Exports\MinimumQtyReportExport;
 use App\Exports\MovingAvgReportExport;
 use App\Exports\MovingAvgByItemReportExport;
 use App\Exports\InventoryInWhsReportExport;
+use App\Exports\InventoryBatchReportExport;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\Request;
 use PDF;
@@ -422,6 +424,63 @@ class ReportController extends Controller
         }
 
         return $inventoryData;
+    }
+
+    public function inventoryBatch()
+    {
+        return view('it_admin.report-inventory-batch-index', [
+            'title' => 'Inventory Batch Report',
+            'inventoryBatches' => $this->inventoryBatchData(),
+        ]);
+    }
+
+    public function inventoryBatch_print_pdf()
+    {
+        $pdf = PDF::loadview('it_admin.report-inventory-batch-pdf', [
+            'title' => 'Inventory Batch Report',
+            'inventoryBatches' => $this->inventoryBatchData(),
+        ])->setOptions(['defaultFont' => 'sans-serif'])
+            ->setPaper('a3', 'landscape');
+
+        return $pdf->stream();
+    }
+
+    public function exportToExcelInventoryBatch()
+    {
+        return Excel::download(
+            new InventoryBatchReportExport($this->inventoryBatchData()),
+            'InventoryBatch.xlsx'
+        );
+    }
+
+    private function inventoryBatchData(): array
+    {
+        return StockBatch::query()
+            ->with(['item.itemgroup', 'barangMasuk'])
+            ->where('remaining_qty', '>', 0)
+            ->orderBy('item_id')
+            ->fefo()
+            ->get()
+            ->map(function (StockBatch $batch) {
+                $source = $batch->barangMasuk?->docnum
+                    ?? $batch->source_type.($batch->source_id ? ' #'.$batch->source_id : '');
+
+                return [
+                    'item_name' => $batch->item->name,
+                    'item_group' => $batch->item->itemgroup?->code,
+                    'uom' => $batch->item->uom,
+                    'batch_no' => $batch->batch_no,
+                    'source' => $source,
+                    'received_date' => $batch->received_date?->format('Y-m-d'),
+                    'expiry_date' => $batch->expiry_date?->format('Y-m-d'),
+                    'initial_qty' => $batch->initial_qty,
+                    'remaining_qty' => $batch->remaining_qty,
+                    'unit_cost' => (float) $batch->unit_cost,
+                    'batch_value' => (float) $batch->unit_cost * $batch->remaining_qty,
+                    'status' => $batch->status,
+                ];
+            })
+            ->all();
     }
 
     private function itemInventorySummaryQuery()

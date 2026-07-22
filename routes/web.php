@@ -152,6 +152,9 @@ Route::middleware('auth')->group(function () {
     Route::get('inventoryinwhs-report', [ReportController::class, 'inventoryInWhs'])->name('inventoryinwhs-report');
     Route::get('inventoryinwhs-report/print-pdf', [ReportController::class, 'inventoryInWhs_print_pdf'])->name('inventoryinwhs-report.print-pdf');
     Route::get('inventoryinwhs-report/export-excel', [ReportController::class, 'exportToExcelInventoryInWhs'])->name('inventoryinwhs-report.export-excel');
+    Route::get('inventory-batch-report', [ReportController::class, 'inventoryBatch'])->name('inventory-batch-report');
+    Route::get('inventory-batch-report/print-pdf', [ReportController::class, 'inventoryBatch_print_pdf'])->name('inventory-batch-report.print-pdf');
+    Route::get('inventory-batch-report/export-excel', [ReportController::class, 'exportToExcelInventoryBatch'])->name('inventory-batch-report.export-excel');
     Route::get('movingavg-byitem-report', [ReportController::class, 'movingAvgByItem'])->name('movingavg-byitem-report');
     Route::get('movingavg-byitem-report/export-excel', [ReportController::class, 'exportToExcelMovingAvgByItem'])->name('movingavg-byitem-report.export-excel');
 });
