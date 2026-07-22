@@ -28,9 +28,16 @@ class StoreBarangMasukRequest extends FormRequest
             'uom.*' => 'required|string|max:255',
             'price.*' => 'required|numeric|min:0',
             'subtotal.*' => 'required|numeric|min:0',
-            'expdate.*' => 'nullable|date',
+            'expdate.*' => ['nullable', 'date', 'after_or_equal:today'],
             'qty.*' => 'required|integer|min:1',
             'remarks' => 'required|string|max:255',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'expdate.*.after_or_equal' => 'The expiry date has already passed. Please enter today or a future date.',
         ];
     }
 }

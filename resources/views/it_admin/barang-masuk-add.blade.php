@@ -66,7 +66,7 @@
                                             <td><input type="text" name="price[]"
                                                     oninput="calculateSubtotal(this); updateTotalRow(document.getElementById('thetable'));">
                                             </td>
-                                            <td><input type="date" name="expdate[]"></td>
+                                            <td><input type="date" name="expdate[]" min="{{ now()->toDateString() }}"></td>
                                             <td><input type="number" name="qty[]"
                                                     oninput="calculateSubtotal(this); updateTotalRow(document.getElementById('thetable'));">
                                             </td>
