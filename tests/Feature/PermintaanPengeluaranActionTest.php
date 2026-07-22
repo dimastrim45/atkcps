@@ -69,6 +69,7 @@ class PermintaanPengeluaranActionTest extends TestCase
         $response
             ->assertOk()
             ->assertSee('Create Pengeluaran')
+            ->assertSeeInOrder(['Reject', 'Close', 'Create Pengeluaran'])
             ->assertSee($openUrl, false)
             ->assertDontSee($closedUrl, false)
             ->assertDontSee($rejectedUrl, false);
