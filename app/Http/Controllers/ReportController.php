@@ -42,7 +42,7 @@ class ReportController extends Controller
 
     // item list report
     public function itemList(){
-        $items = Item::all();
+        $items = $this->itemInventorySummaryQuery()->get();
         return view('it_admin.report-item-index', [
             'title' => 'Item List Report',
             'items' => $items,
@@ -50,7 +50,7 @@ class ReportController extends Controller
     }
     public function itemList_print_pdf()
     {
-        $items = Item::all();
+        $items = $this->itemInventorySummaryQuery()->get();
     
         $pdf = PDF::loadview('it_admin.report-item-index-pdf',[
             'items'=>$items,
@@ -210,7 +210,9 @@ class ReportController extends Controller
         $toDate = $request->input('toDate');
 
         // Query the Pengeluaran model to retrieve data within the date range
-        $pengeluarans = Pengeluaran::whereBetween('docdate', [$fromDate, $toDate])->get();
+        $pengeluarans = Pengeluaran::whereBetween('docdate', [$fromDate, $toDate])
+            ->with(['item', 'requester.plant', 'pengeluaranBatchAllocations.stockBatch'])
+            ->get();
 
         return view('it_admin.report-pengeluaran-bydate-index', [
             'title' => 'Pengeluaran List By Date Report',
@@ -226,7 +228,9 @@ class ReportController extends Controller
         $toDate = $request->input('toDate');
 
         // Query the Pengeluaran model to retrieve data within the date range
-        $pengeluarans = Pengeluaran::whereBetween('docdate', [$fromDate, $toDate])->get();
+        $pengeluarans = Pengeluaran::whereBetween('docdate', [$fromDate, $toDate])
+            ->with(['item', 'requester.plant', 'pengeluaranBatchAllocations.stockBatch'])
+            ->get();
     
         $pdf = PDF::loadview('it_admin.report-pengeluaran-bydate-pdf',[
             'title' => 'Pengeluaran List By Date Report',
@@ -244,7 +248,9 @@ class ReportController extends Controller
         // $requester = User::where('id', $requester_id)->first();
 
         /// Query the Pengeluaran model to retrieve data where user_id matches requester
-        $pengeluarans = Pengeluaran::where('requester_id', $requester_id)->get();
+        $pengeluarans = Pengeluaran::where('requester_id', $requester_id)
+            ->with(['item', 'requester.plant', 'pengeluaranBatchAllocations.stockBatch'])
+            ->get();
 
         if ($pengeluarans->isEmpty()) {
             // Redirect to 'reports' route with an error message
@@ -259,16 +265,15 @@ class ReportController extends Controller
     }
     public function PengeluaranByReq_print_pdf(Request $request)
     {
-        // Get the "from-date" and "to-date" values from the request
-        $fromDate = $request->input('fromDate');
-        $toDate = $request->input('toDate');
-
-        // Query the Pengeluaran model to retrieve data within the date range
-        $pengeluarans = Pengeluaran::whereBetween('docdate', [$fromDate, $toDate])->get();
+        $requester = User::findOrFail($request->input('requester_id'));
+        $pengeluarans = Pengeluaran::where('requester_id', $requester->id)
+            ->with(['item', 'requester.plant', 'pengeluaranBatchAllocations.stockBatch'])
+            ->get();
     
-        $pdf = PDF::loadview('it_admin.report-pengeluaran-bydate-pdf',[
-            'title' => 'Pengeluaran List By Date Report',
+        $pdf = PDF::loadview('it_admin.report-pengeluaran-byreq-pdf',[
+            'title' => 'Pengeluaran List By Requester Report',
             'pengeluarans' => $pengeluarans,
+            'requester' => $requester,
         ])->setOptions(['defaultFont' => 'sans-serif']);
         return $pdf->stream();
     }
@@ -317,8 +322,9 @@ class ReportController extends Controller
 
     // Minimum Qty Item report
     public function minimumQty(){
-        // $items = Item::all();
-        $items = Item::where('qty', '<=', 'min_qty')->get();
+        $items = $this->itemInventorySummaryQuery()
+            ->get()
+            ->filter(fn (Item $item) => (int) ($item->available_stock ?? 0) <= (int) $item->min_qty);
         return view('it_admin.report-minimumqty-index', [
             'title' => 'Minimum Qty Report',
             'items' => $items,
@@ -373,8 +379,7 @@ class ReportController extends Controller
 
     private function inventoryInWhsData(): array
     {
-        // Retrieve a list of all items
-        $items = Item::all();
+        $items = $this->itemInventorySummaryQuery()->get();
     
         // Initialize an array to store the inventory data for each item
         $inventoryData = [];
@@ -384,7 +389,7 @@ class ReportController extends Controller
             // Calculate the total Permintaan quantity with "Open" status for the item
             $totalPermintaan = Permintaan::where('item_id', $item->id)
                 ->where('status', 'Open')
-                ->sum('qty');
+                ->sum('openqty');
     
             // Calculate the total Pengeluaran quantity with "Open" status for the item
             $totalPengeluaran = Pengeluaran::where('item_id', $item->id)
@@ -392,17 +397,19 @@ class ReportController extends Controller
                 ->sum('qty');
     
             // Calculate the Available quantity for the item
-            $available = $item->qty - $totalPermintaan;
+            $inStock = (int) ($item->available_stock ?? 0);
+            $available = $inStock - $totalPermintaan;
     
             // Calculate the Total value for the item
-            $totalValue = $item->price * $item->qty;
+            $totalValue = $item->price * $inStock;
     
             // Create an array with the calculated inventory data for the item
             $inventoryItemData = [
                 'item_name' => $item->name,
                 'uom' => $item->uom,
-                'expired_date' => $item->expdate,
-                'in_stock' => $item->qty,
+                'nearest_expiry_date' => $item->nearest_expiry_date,
+                'active_batches' => (int) $item->active_batches_count,
+                'in_stock' => $inStock,
                 'permintaan' => $totalPermintaan,
                 'pengeluaran_barang' => $totalPengeluaran,
                 'available' => $available,
@@ -415,6 +422,23 @@ class ReportController extends Controller
         }
 
         return $inventoryData;
+    }
+
+    private function itemInventorySummaryQuery()
+    {
+        return Item::query()
+            ->with('itemgroup')
+            ->withSum([
+                'stockBatches as available_stock' => fn ($query) => $query->available(),
+            ], 'remaining_qty')
+            ->withMin([
+                'stockBatches as nearest_expiry_date' => fn ($query) => $query
+                    ->available()
+                    ->whereNotNull('expiry_date'),
+            ], 'expiry_date')
+            ->withCount([
+                'stockBatches as active_batches_count' => fn ($query) => $query->available(),
+            ]);
     }
 
     // Moving Avergage report

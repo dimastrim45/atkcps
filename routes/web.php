@@ -13,6 +13,7 @@ use \App\Http\Controllers\SelisihController;
 use \App\Http\Controllers\ReportController;
 use \App\Http\Controllers\FeedbackController;
 use \App\Http\Controllers\ChatController;
+use App\Http\Controllers\StockBatchController;
 
 
 // using auth standart route
@@ -40,6 +41,7 @@ Route::middleware('auth')->group(function () {
 
     // Item CRUD
     Route::get('items', [ItemController::class, 'index'])->name('items');
+    Route::get('stock-batches', [StockBatchController::class, 'index'])->name('stock-batches.index');
     Route::get('items/search', [ItemController::class, 'search'])->name('item.search');
     Route::get('itemadd', [ItemController::class, 'create'])->name('itemadd');
     Route::post('itemadd/store', [ItemController::class, 'store'])->name('itemadd.store');

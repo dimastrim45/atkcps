@@ -10,6 +10,8 @@ class Kernel extends ConsoleKernel
 
     protected $commands = [
         Commands\CreateMinimumQuantityAlert::class,
+        Commands\ImportOpeningStockBatches::class,
+        Commands\ReconcileBatchStock::class,
     ];
 
     /**

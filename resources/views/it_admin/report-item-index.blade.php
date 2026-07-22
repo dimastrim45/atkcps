@@ -43,8 +43,9 @@
                                         <th>Item Group</th>
                                         <th>UoM</th>
                                         <th>Price</th>
-                                        <th>Expired Date</th>
-                                        <th>Qty</th>
+                                        <th>Nearest Active Expiry</th>
+                                        <th>Total Available Stock</th>
+                                        <th>Active Batches</th>
                                         <th>Status</th>
                                         <th>Create Date</th>
                                         <th>Update Date</th>
@@ -57,8 +58,9 @@
                                             <td>{{ $item->itemgroup->code }}</td>
                                             <td>{{ $item->uom }}</td>
                                             <td>{{ number_format($item->price, 2, '.', ',') }}</td>
-                                            <td>{{ $item->expdate }}</td>
-                                            <td>{{ $item->qty }}</td>
+                                            <td>{{ $item->nearest_expiry_date ?? '-' }}</td>
+                                            <td>{{ (int) ($item->available_stock ?? 0) }}</td>
+                                            <td>{{ (int) $item->active_batches_count }}</td>
                                             <td>{{ $item->status }}</td>
                                             <td>{{ $item->created_at->format('d-m-Y') }}</td>
                                             <td>{{ $item->updated_at->format('d-m-Y') }}</td>

@@ -27,7 +27,9 @@ class PengeluaranByDateReportExport implements FromCollection, WithHeadings
     public function collection()
     {
         // Use the date range provided in the constructor
-        $pengeluarans = Pengeluaran::whereBetween('docdate', [$this->fromDate, $this->toDate])->get();
+        $pengeluarans = Pengeluaran::whereBetween('docdate', [$this->fromDate, $this->toDate])
+            ->with(['item', 'requester.plant', 'pengeluaranBatchAllocations.stockBatch'])
+            ->get();
 
         // Modify the data structure to include the desired columns
         $data = $pengeluarans->map(function ($pengeluaran) {
@@ -38,7 +40,7 @@ class PengeluaranByDateReportExport implements FromCollection, WithHeadings
                 $pengeluaran->requester_name,
                 $pengeluaran->requester->plant->name,
                 $pengeluaran->item->name,
-                $pengeluaran->item->expdate,
+                $pengeluaran->allocated_batch_summary,
                 $pengeluaran->qty,
                 $pengeluaran->item->price,
                 $pengeluaran->remarks,
@@ -58,7 +60,7 @@ class PengeluaranByDateReportExport implements FromCollection, WithHeadings
             'Requester',
             'Branch',
             'Item Name',
-            'Exp Date',
+            'Allocated Batches (batch / expiry / qty)',
             'Qty',
             'Price',
             'Remarks',

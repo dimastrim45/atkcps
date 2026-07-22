@@ -101,8 +101,9 @@
                                         <th>Item Group</th>
                                         <th>UoM</th>
                                         <th>Price</th>
-                                        <th>Expired Date</th>
-                                        <th>Qty</th>
+                                        <th>Nearest Active Expiry</th>
+                                        <th>Total Available Stock</th>
+                                        <th>Active Batches</th>
                                         <th>Min. Qty</th>
                                         <th>Status</th>
                                         @if (in_array(auth()->user()->license, ['administrator', 'hradmin']))

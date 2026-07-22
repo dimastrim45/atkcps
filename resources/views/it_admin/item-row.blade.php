@@ -3,8 +3,9 @@
     <td>{{ $item->itemgroup->code }}</td>
     <td>{{ $item->uom }}</td>
     <td>{{ number_format($item->price, 2, '.', ',') }}</td>
-    <td>{{ $item->expdate }}</td>
-    <td>{{ $item->qty }}</td>
+    <td>{{ $item->nearest_expiry_date ?? '-' }}</td>
+    <td>{{ (int) ($item->available_stock ?? 0) }}</td>
+    <td>{{ (int) $item->active_batches_count }}</td>
     <td>{{ $item->min_qty }}</td>
     <td>{{ $item->status }}</td>
     @if (in_array(auth()->user()->license, ['administrator', 'hradmin']))

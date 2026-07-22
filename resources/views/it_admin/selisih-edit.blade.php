@@ -51,6 +51,8 @@
                                             <th>Item Name</th>
                                             <th>UoM</th>
                                             <th>Qty</th>
+                                            <th>Batch Number</th>
+                                            <th>Expiry Date</th>
                                             @if (!in_array($selisihs->first()->status, ['Rejected', 'Approved']))
                                                 <th>Action</th>
                                             @endif
@@ -59,6 +61,7 @@
                                     <tbody>
                                         @foreach ($selisihs as $selisih)
                                             <tr class="text-center">
+                                                <input type="hidden" name="selisih_id[]" value="{{ $selisih->id }}">
                                                 <td>
                                                     <select name="item_id[]" class="form-select w-100"
                                                         onchange="updateUOM(this)"
@@ -77,6 +80,10 @@
                                                 <td><input type="number" name="qty[]" value="{{ $selisih->qty }}"
                                                         {{ in_array($selisih->status, ['Rejected', 'Approved']) ? 'disabled' : '' }}>
                                                 </td>
+                                                <td><input type="text" name="batch_no[]" value="{{ $selisih->batch_no }}"
+                                                        {{ in_array($selisih->status, ['Rejected', 'Approved']) ? 'disabled' : '' }}></td>
+                                                <td><input type="date" name="expiry_date[]" value="{{ $selisih->expiry_date }}"
+                                                        {{ in_array($selisih->status, ['Rejected', 'Approved']) ? 'disabled' : '' }}></td>
                                                 @if (!in_array($selisih->status, ['Rejected', 'Approved']))
                                                     <td class="d-flex justify-content-center" id="removeBtn">
                                                         <div class="btn-group" role="group"
@@ -119,9 +126,6 @@
         <script>
             function addRow() {
                 var table = document.getElementById("thetable").getElementsByTagName('tbody')[0];
-                var newRow = table.insertRow(table.rows.length);
-                newRow.classList.add("text-center");
-
                 // Clone the first row (template)
                 var templateRow = table.rows[0].cloneNode(true);
 
@@ -129,6 +133,9 @@
                 templateRow.querySelectorAll('input[type="text"], input[type="number"]').forEach(function(input) {
                     input.value = "";
                 });
+
+                templateRow.querySelector('input[name="selisih_id[]"]').value = '';
+                templateRow.querySelector('input[name="expiry_date[]"]').value = '';
 
                 // Assign unique IDs to the UoM input field in the new row
                 var uomInput = templateRow.querySelector('input[name="uom[]"]');

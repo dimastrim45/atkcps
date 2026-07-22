@@ -64,7 +64,7 @@
                                         <th>Qty</th>
                                         <th>UoM</th>
                                         <th>Price</th>
-                                        <th>Expired Date</th>
+                                        <th>Allocated Batches</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -82,8 +82,14 @@
                                             <td>
                                                 {{ number_format($pengeluaran->price, 2, '.', ',') }}
                                             </td>
-                                            <td>
-                                                {{ $pengeluaran->expdate }}
+                                            <td class="text-left">
+                                                @foreach ($pengeluaran->pengeluaranBatchAllocations as $allocation)
+                                                    <div>
+                                                        {{ $allocation->stockBatch->batch_no ?: 'No batch number' }} —
+                                                        expiry {{ $allocation->stockBatch->expiry_date?->format('Y-m-d') ?? 'Non-expiring' }} —
+                                                        qty {{ $allocation->qty }}
+                                                    </div>
+                                                @endforeach
                                             </td>
                                         </tr>
                                     @endforeach

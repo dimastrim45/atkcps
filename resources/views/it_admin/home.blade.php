@@ -187,9 +187,9 @@
                         <!-- small box -->
                         <div class="small-box bg-warning">
                             <div class="inner">
-                                <h3>{{ $overduePengeluaran }}</h3>
+                                <h3>{{ $expiredBatchCount }}</h3>
 
-                                <p>Expired Items</p>
+                                <p>Expired Stock Batches</p>
                             </div>
                             <div class="icon">
                                 <i class="ion ion-person-add"></i>

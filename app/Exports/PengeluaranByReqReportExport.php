@@ -25,7 +25,9 @@ class PengeluaranByReqReportExport implements FromCollection, WithHeadings
     {
         $requester = User::where('id', $this->requester_id)->first();
         /// Query the Permintaan model to retrieve data where user_id matches requester
-        $pengeluarans = Pengeluaran::where('requester_id', $this->requester_id)->get();
+        $pengeluarans = Pengeluaran::where('requester_id', $this->requester_id)
+            ->with(['item', 'requester.plant', 'pengeluaranBatchAllocations.stockBatch'])
+            ->get();
 
         // Modify the data structure to include the desired columns
         $data = $pengeluarans->map(function ($pengeluaran) {
@@ -36,7 +38,7 @@ class PengeluaranByReqReportExport implements FromCollection, WithHeadings
                 $pengeluaran->requester_name,
                 $pengeluaran->requester->plant->name,
                 $pengeluaran->item->name,
-                $pengeluaran->item->expdate,
+                $pengeluaran->allocated_batch_summary,
                 $pengeluaran->qty,
                 $pengeluaran->item->price,
                 $pengeluaran->remarks,
@@ -56,7 +58,7 @@ class PengeluaranByReqReportExport implements FromCollection, WithHeadings
             'Requester',
             'Branch',
             'Item Name',
-            'Exp Date',
+            'Allocated Batches (batch / expiry / qty)',
             'Qty',
             'Price',
             'Remarks',

@@ -43,7 +43,8 @@
             <tr>
                 <th>Item Name</th>
                 <th>UoM</th>
-                <th>Expired Date</th>
+                <th>Nearest Active Expiry</th>
+                <th>Active Batches</th>
                 <th>In Stock</th>
                 <th>Permintaan</th>
                 <th>Available</th>
@@ -56,7 +57,8 @@
                 <tr>
                     <td>{{ $item['item_name'] }}</td>
                     <td>{{ $item['uom'] }}</td>
-                    <td>{{ $item['expired_date'] }}</td>
+                    <td>{{ $item['nearest_expiry_date'] ?? '-' }}</td>
+                    <td>{{ $item['active_batches'] }}</td>
                     <td>{{ $item['in_stock'] }}</td>
                     <td>{{ $item['permintaan'] }}</td>
                     <td>{{ $item['available'] }}</td>

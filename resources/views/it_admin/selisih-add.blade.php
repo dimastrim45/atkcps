@@ -29,6 +29,8 @@
                                             <th>Item Name</th>
                                             <th>UoM</th>
                                             <th>Qty</th>
+                                            <th>Batch Number<br><small>(positive only)</small></th>
+                                            <th>Expiry Date<br><small>(positive only)</small></th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
@@ -48,6 +50,8 @@
                                                     name="uom[]" id="uomInput" value="" readonly>
                                             </td>
                                             <td><input type="number" name="qty[]"></td>
+                                            <td><input type="text" name="batch_no[]" class="form-control form-control-sm"></td>
+                                            <td><input type="date" name="expiry_date[]" class="form-control form-control-sm"></td>
                                             <td class="d-flex justify-content-center" id="removeBtn">
                                                 <div class="btn-group" role="group"
                                                     aria-label="Basic mixed styles example">
@@ -140,14 +144,11 @@
         <script>
             function addRow() {
                 var table = document.getElementById("thetable").getElementsByTagName('tbody')[0];
-                var newRow = table.insertRow(table.rows.length);
-                newRow.classList.add("text-center");
-
                 // Clone the first row (template)
                 var templateRow = table.rows[0].cloneNode(true);
 
                 // Reset input values in the new row (optional)
-                templateRow.querySelectorAll('input[type="text"], input[type="number"]').forEach(function(input) {
+                templateRow.querySelectorAll('input[type="text"], input[type="number"], input[type="date"]').forEach(function(input) {
                     input.value = "";
                 });
 

@@ -41,7 +41,6 @@
                                             <th>Item Name</th>
                                             <th>UoM</th>
                                             <th>Price</th>
-                                            <th>Expired Date</th>
                                             <th>Available Qty</th>
                                             <th>Open Qty</th>
                                             <th>Qty</th>
@@ -78,14 +77,9 @@
                                                         readonly>
                                                 </td>
                                                 <td>
-                                                    <input class="form-control form-control-sm text-center" type="date"
-                                                        name="expdate[]" id="expdateInput"
-                                                        value="{{ $permintaan->expdate }}" readonly>
-                                                </td>
-                                                <td>
                                                     <input class="form-control form-control-sm text-center" type="availqty"
                                                         name="availqty[]" id="availqtyInput"
-                                                        value="{{ $permintaan->item->qty }}" readonly>
+                                                        value="{{ $permintaan->item->available_batch_qty }}" readonly>
                                                 </td>
                                                 <td>
                                                     <input class="form-control form-control-sm text-center" type="openqty"

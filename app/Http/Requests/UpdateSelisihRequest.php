@@ -22,9 +22,11 @@ class UpdateSelisihRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'item_id.*' => 'required|exists:items,id', // Validate each item_id in the array to exist in the "items" table
-            'uom.*' => 'required|string|max:255',
-            'qty.*' => 'required|integer|min:1',
+            'selisih_id.*' => 'nullable|exists:selisihs,id',
+            'item_id.*' => 'required|exists:items,id',
+            'qty.*' => 'required|integer|not_in:0',
+            'batch_no.*' => 'nullable|string|max:255',
+            'expiry_date.*' => 'nullable|date',
             'remarks' => 'required|string|max:255',
         ];
     }

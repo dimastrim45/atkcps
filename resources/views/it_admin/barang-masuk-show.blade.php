@@ -48,6 +48,7 @@
                                         <th>UoM</th>
                                         <th>Price</th>
                                         <th>Expired Date</th>
+                                        <th>Batch Number</th>
                                         <th>Qty</th>
                                     </tr>
                                 </thead>
@@ -66,6 +67,7 @@
                                             <td>
                                                 {{ $barangmasuk->expdate }}
                                             </td>
+                                            <td>{{ $barangmasuk->batch_no ?: '-' }}</td>
                                             <td>
                                                 {{ $barangmasuk->qty }}
                                             </td>

@@ -23,7 +23,8 @@ class InventoryInWhsReportExport implements FromCollection, ShouldAutoSize, With
             return [
                 $item['item_name'],
                 $item['uom'],
-                $item['expired_date'] ? Date::dateTimeToExcel(new \DateTime($item['expired_date'])) : null,
+                $item['nearest_expiry_date'] ? Date::dateTimeToExcel(new \DateTime($item['nearest_expiry_date'])) : null,
+                $item['active_batches'],
                 $item['in_stock'],
                 $item['permintaan'],
                 $item['available'],
@@ -38,7 +39,8 @@ class InventoryInWhsReportExport implements FromCollection, ShouldAutoSize, With
         return [
             'Item Name',
             'UoM',
-            'Expired Date',
+            'Nearest Active Expiry',
+            'Active Batches',
             'In Stock',
             'Permintaan',
             'Available',
@@ -51,8 +53,8 @@ class InventoryInWhsReportExport implements FromCollection, ShouldAutoSize, With
     {
         return [
             'C' => 'yyyy-mm-dd',
-            'G' => NumberFormat::FORMAT_NUMBER_COMMA_SEPARATED2,
             'H' => NumberFormat::FORMAT_NUMBER_COMMA_SEPARATED2,
+            'I' => NumberFormat::FORMAT_NUMBER_COMMA_SEPARATED2,
         ];
     }
 

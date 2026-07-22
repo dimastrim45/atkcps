@@ -40,6 +40,15 @@
             </li>
 
             @if (auth()->user()->license != 'staff')
+                <li class="nav-item {{ $title === 'stock-batches' ? 'bg-primary rounded' : '' }}">
+                    <a href="{{ route('stock-batches.index') }}" class="nav-link">
+                        <i class="nav-icon bi bi-box-seam fas"></i>
+                        <p>{{ __('Inventory Batches') }}</p>
+                    </a>
+                </li>
+            @endif
+
+            @if (auth()->user()->license != 'staff')
                 <li class="nav-item {{ $title === 'barangmasuks' ? 'bg-primary rounded' : '' }}">
                     <a href="{{ route('barangmasuks') }}" class="nav-link">
                         <i class="nav-icon bi bi-box-arrow-in-down fas"></i>

@@ -59,7 +59,6 @@
                     <th>Item</th>
                     <th>Qty</th>
                     <th>Open Qty</th>
-                    <th>Exp Date</th>
                     <th>Price</th>
                     <th>Remarks</th>
                 </tr>
@@ -76,7 +75,6 @@
                         <td>{{ $permintaan->item->name }}</td>
                         <td>{{ $permintaan->qty }}</td>
                         <td>{{ $permintaan->openqty }}</td>
-                        <td>{{ date('d-m-Y', strtotime($permintaan->expdate)) }}</td>
                         <td>{{ $permintaan->price }}</td>
                         <td class="word-wrap: break-word w-25">
                             {{ $permintaan->remarks }}

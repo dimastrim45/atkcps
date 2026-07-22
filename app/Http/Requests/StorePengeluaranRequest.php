@@ -23,8 +23,13 @@ class StorePengeluaranRequest extends FormRequest
     {
         return [
             //
-            'item_id.*'   => 'required|exists:items,id',
-            'qty.*'       => 'required|numeric|min:0',
+            'item_id' => 'required|array|min:1',
+            'item_id.*' => 'required|exists:items,id',
+            'permintaan_id' => 'required|array|min:1',
+            'permintaan_id.*' => 'required|distinct|exists:permintaans,id',
+            'permintaan_docnum' => 'required|string',
+            'qty' => 'required|array|min:1',
+            'qty.*' => 'required|integer|min:1',
             'remarks'     => 'required|string|max:255',
             // 'duedate'     => 'required|date',
         ];

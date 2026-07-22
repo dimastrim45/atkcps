@@ -55,11 +55,9 @@
                     <th>Request Number</th>
                     <th>Requester</th>
                     <th>Doc. Date</th>
-                    <th>Due Date</th>
                     <th>Item</th>
                     <th>Qty</th>
-                    <th>Open Qty</th>
-                    <th>Exp Date</th>
+                    <th>Allocated Batches</th>
                     <th>Price</th>
                     <th>Remarks</th>
                 </tr>
@@ -70,13 +68,11 @@
                     <tr class="text-center">
                         <td>{{ $i++ }}</td>
                         <td>{{ $pengeluaran->docnum }}</td>
-                        <td>{{ $pengeluaran->user->name }}</td>
+                        <td>{{ $pengeluaran->requester_name }}</td>
                         <td>{{ date('d-m-Y', strtotime($pengeluaran->docdate)) }}</td>
-                        <td>{{ date('d-m-Y', strtotime($pengeluaran->duedate)) }}</td>
                         <td>{{ $pengeluaran->item->name }}</td>
                         <td>{{ $pengeluaran->qty }}</td>
-                        <td>{{ $pengeluaran->openqty }}</td>
-                        <td>{{ date('d-m-Y', strtotime($pengeluaran->expdate)) }}</td>
+                        <td>{{ $pengeluaran->allocated_batch_summary ?: '-' }}</td>
                         <td>{{ $pengeluaran->price }}</td>
                         <td class="word-wrap: break-word w-25">
                             {{ $pengeluaran->remarks }}

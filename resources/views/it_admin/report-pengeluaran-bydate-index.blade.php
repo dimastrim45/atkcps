@@ -51,7 +51,7 @@
                                         <th>Doc. Date</th>
                                         <th>Item</th>
                                         <th>Qty</th>
-                                        <th>Exp Date</th>
+                                        <th>Allocated Batches</th>
                                         <th>Price</th>
                                         <th>Remarks</th>
                                     </tr>
@@ -69,7 +69,7 @@
                                             <td>{{ date('d-m-Y', strtotime($pengeluaran->docdate)) }}</td>
                                             <td>{{ $pengeluaran->item->name }}</td>
                                             <td>{{ $pengeluaran->qty }}</td>
-                                            <td>{{ date('d-m-Y', strtotime($pengeluaran->expdate)) }}</td>
+                                            <td>{{ $pengeluaran->allocated_batch_summary ?: '-' }}</td>
                                             <td>{{ number_format($pengeluaran->price, 2, '.', ',') }}</td>
                                             <td class="word-wrap: break-word w-25">
                                                 {{ $pengeluaran->remarks }}

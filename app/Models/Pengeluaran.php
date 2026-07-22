@@ -19,6 +19,7 @@ class Pengeluaran extends Model
         'item_id',
         'qty',
         'price',
+        'subtotal',
         'expdate',
         'docnum',
         'docdate',
@@ -42,6 +43,27 @@ class Pengeluaran extends Model
     {
         return $this->belongsTo(User::class, 'requester_id');
     }
+
+    public function pengeluaranBatchAllocations()
+    {
+        return $this->hasMany(PengeluaranBatchAllocation::class);
+    }
+
+    public function batchAllocations()
+    {
+        return $this->pengeluaranBatchAllocations();
+    }
+
+    public function getAllocatedBatchSummaryAttribute(): string
+    {
+        return $this->pengeluaranBatchAllocations
+            ->map(function (PengeluaranBatchAllocation $allocation) {
+                $batch = $allocation->stockBatch;
+                $batchNo = $batch->batch_no ?: 'No batch number';
+                $expiry = $batch->expiry_date?->format('Y-m-d') ?? 'Non-expiring';
+
+                return "{$batchNo} / {$expiry} / qty {$allocation->qty}";
+            })
+            ->implode('; ');
+    }
 }
-
-

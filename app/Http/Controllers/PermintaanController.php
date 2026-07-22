@@ -120,7 +120,9 @@ class PermintaanController extends Controller
         })->get();
 
         // Retrieve active items
-        $items = Item::where('status', 'active')->get();
+        $items = Item::where('status', 'active')
+            ->withSum(['stockBatches as available_stock' => fn ($query) => $query->available()], 'remaining_qty')
+            ->get();
     
         return view('it_admin.permintaan-add', [
         'title' => 'addpermintaan',
@@ -163,7 +165,6 @@ class PermintaanController extends Controller
         // Loop through the items and validate them
         $itemIds = $request->input('item_id');
         $prices = $request->input('price');
-        $expDates = $request->input('expdate');
         $qtys = $request->input('qty');
 
         // // Define a flag to track if all items are valid
@@ -205,7 +206,7 @@ class PermintaanController extends Controller
                 $permintaan->item_id = $itemId;
                 $permintaan->qty = $qtys[$key];
                 $permintaan->openqty = $qtys[$key];
-                $permintaan->expdate = $expDates[$key];
+                $permintaan->expdate = null;
                 $permintaan->price = $prices[$key];
 
                 // Save the current item to the database

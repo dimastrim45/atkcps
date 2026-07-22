@@ -7,6 +7,7 @@ use App\Models\BarangMasuk;
 use App\Models\Pengeluaran;
 use App\Models\User;
 use App\Models\Item;
+use App\Models\StockBatch;
 use App\Models\ItemGroup;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
@@ -134,6 +135,13 @@ class HomeController extends Controller
         // Extract the count from the result
         $countCBM = $canceledBarangMasuk[0]->count;
 
+        $expiredBatchCount = StockBatch::query()
+            ->where('status', StockBatch::STATUS_ACTIVE)
+            ->where('remaining_qty', '>', 0)
+            ->whereNotNull('expiry_date')
+            ->where('expiry_date', '<', now()->toDateString())
+            ->count();
+
         return view('it_admin.home',[
             'title' => 'adminhome',
             'userCount' => $userCount,
@@ -148,6 +156,7 @@ class HomeController extends Controller
             'openPermintaanUser' => $countOPUser,
             'overduePermintaanUser' => $countOVPUser,
             'closedPermintaanUser' => $countCPUser,
+            'expiredBatchCount' => $expiredBatchCount,
         ]);
     }
 
@@ -281,17 +290,18 @@ class HomeController extends Controller
     }
 
     public function expItems() {
-        // Get today's date in the format 'Y-m-d'
-        $today = Carbon::now()->toDateString();
-    
-        $expItems = Item::where('expdate', '<', $today)
+        $expiredBatches = StockBatch::query()
+            ->with(['item', 'barangMasuk'])
+            ->where('status', StockBatch::STATUS_ACTIVE)
+            ->where('remaining_qty', '>', 0)
+            ->whereNotNull('expiry_date')
+            ->where('expiry_date', '<', now()->toDateString())
+            ->orderBy('expiry_date')
             ->paginate(20);
-        $itemgroups = ItemGroup::all();
-    
-        return view('your_view_name', [
+
+        return view('it_admin.expired-stock-batches', [
             'title' => 'Expired Items',
-            'expItems' => $expItems,
+            'expiredBatches' => $expiredBatches,
         ]);
     }
 }
-

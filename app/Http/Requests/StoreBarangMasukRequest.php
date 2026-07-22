@@ -23,6 +23,7 @@ class StoreBarangMasukRequest extends FormRequest
     {
         return [
             'nomorpo' => 'required|string|max:255',
+            'item_id' => 'required|array|min:1',
             'item_id.*' => 'required|exists:items,id', // Validate each item_id in the array to exist in the "items" table
             'uom.*' => 'required|string|max:255',
             'price.*' => 'required|numeric|min:0',

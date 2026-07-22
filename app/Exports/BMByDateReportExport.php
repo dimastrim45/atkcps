@@ -32,7 +32,7 @@ class BMByDateReportExport implements FromCollection, WithHeadings
                 $barangMasuk->docnum,
                 $barangMasuk->docdate,
                 $barangMasuk->item->name,
-                $barangMasuk->item->expdate,
+                $barangMasuk->expdate,
                 $barangMasuk->qty,
                 $barangMasuk->item->price,
                 $barangMasuk->subtotal,

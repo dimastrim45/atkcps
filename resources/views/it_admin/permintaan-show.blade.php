@@ -59,7 +59,6 @@
                                         <th>Open Qty</th>
                                         <th>UoM</th>
                                         <th>Price</th>
-                                        <th>Expired Date</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -79,9 +78,6 @@
                                             </td>
                                             <td>
                                                 {{ number_format($permintaan->price, 2, '.', ',') }}
-                                            </td>
-                                            <td>
-                                                {{ $permintaan->expdate }}
                                             </td>
                                         </tr>
                                     @endforeach

@@ -19,6 +19,8 @@ class BarangMasuk extends Model
         'admin',
         'po_docnum',
         'expdate',
+        'batch_no',
+        'subtotal',
         'remarks',
         'status',
     ];
@@ -26,5 +28,10 @@ class BarangMasuk extends Model
     public function item()
     {
         return $this->belongsTo(Item::class, 'item_id');
+    }
+
+    public function stockBatch()
+    {
+        return $this->hasOne(StockBatch::class);
     }
 }

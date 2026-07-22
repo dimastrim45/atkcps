@@ -20,7 +20,7 @@ class ItemController extends Controller
      */
     public function index()
     {
-        $items = Item::paginate(20);
+        $items = $this->inventorySummaryQuery()->paginate(20);
         $itemgroups = ItemGroup::all();
 
         return view('it_admin.items',[
@@ -129,10 +129,12 @@ class ItemController extends Controller
 
             if ($query != '') {
                 // Perform a search based on the query
-                $items = Item::where('name', 'like', '%' . $query . '%')->get();
+                $items = $this->inventorySummaryQuery()
+                    ->where('name', 'like', '%' . $query . '%')
+                    ->get();
             } else {
                 // If the query is empty, retrieve all items and paginate them
-                $items = Item::paginate(20);
+                $items = $this->inventorySummaryQuery()->paginate(20);
             }
 
             foreach ($items as $item) {
@@ -142,6 +144,22 @@ class ItemController extends Controller
 
             return $output;
         }
+    }
+
+    private function inventorySummaryQuery()
+    {
+        return Item::query()
+            ->withSum([
+                'stockBatches as available_stock' => fn ($query) => $query->available(),
+            ], 'remaining_qty')
+            ->withMin([
+                'stockBatches as nearest_expiry_date' => fn ($query) => $query
+                    ->available()
+                    ->whereNotNull('expiry_date'),
+            ], 'expiry_date')
+            ->withCount([
+                'stockBatches as active_batches_count' => fn ($query) => $query->available(),
+            ]);
     }
 
     public function import(Request $request)

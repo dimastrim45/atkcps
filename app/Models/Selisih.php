@@ -14,6 +14,8 @@ class Selisih extends Model
         'docnum',
         'docdate',
         'qty',
+        'batch_no',
+        'expiry_date',
         'admin',
         'remarks',
         'status',
@@ -22,5 +24,11 @@ class Selisih extends Model
     public function item()
     {
         return $this->belongsTo(Item::class, 'item_id');
+    }
+
+    public function stockBatchMovements()
+    {
+        return $this->hasMany(StockBatchMovement::class, 'source_id')
+            ->where('source_type', 'stock_adjustment');
     }
 }

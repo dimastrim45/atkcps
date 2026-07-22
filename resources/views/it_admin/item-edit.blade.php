@@ -93,7 +93,7 @@
                                     @enderror
                                 </div>
 
-                                <label for="">Expired Date</label>
+                                <label for="">Legacy Expired Date (not used for FEFO)</label>
                                 <div class="input-group mb-4">
                                     <input type="date" name="expdate"
                                         class="form-control @error('expdate') is-invalid @enderror"

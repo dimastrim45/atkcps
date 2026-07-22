@@ -25,18 +25,38 @@ class Item extends Model
     }
 
     public function barangmasuk(){
-        return $this->belongsTo(BarangMasuk::class);
+        return $this->hasMany(BarangMasuk::class);
     }
 
     public function permintaan(){
-        return $this->belongsTo(Permintaan::class);
+        return $this->hasMany(Permintaan::class);
     }
 
     public function pengeluaran(){
-        return $this->belongsTo(Pengeluaran::class);
+        return $this->hasMany(Pengeluaran::class);
     }
 
     public function selisih(){
         return $this->hasMany(Selisih::class);
+    }
+
+    public function stockBatches()
+    {
+        return $this->hasMany(StockBatch::class);
+    }
+
+    public function barangMasuks()
+    {
+        return $this->hasMany(BarangMasuk::class);
+    }
+
+    public function permintaans()
+    {
+        return $this->hasMany(Permintaan::class);
+    }
+
+    public function pengeluarans()
+    {
+        return $this->hasMany(Pengeluaran::class);
     }
 }

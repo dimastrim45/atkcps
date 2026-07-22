@@ -4,38 +4,48 @@ namespace App\Exports;
 
 use App\Models\Item;
 use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 
-class ItemListReportExport implements FromCollection, WithHeadings
+class ItemListReportExport implements FromCollection, ShouldAutoSize, WithHeadings
 {
     public function collection()
     {
-        return User::select('id', 'name', 'email', 'plant_id', 'department', 'license')
-            ->with('plant:id,name') // Eager load the 'plant' relationship
+        return Item::query()
+            ->with('itemgroup')
+            ->withSum(['stockBatches as available_stock' => fn ($query) => $query->available()], 'remaining_qty')
+            ->withMin([
+                'stockBatches as nearest_expiry_date' => fn ($query) => $query->available()->whereNotNull('expiry_date'),
+            ], 'expiry_date')
+            ->withCount(['stockBatches as active_batches_count' => fn ($query) => $query->available()])
             ->get()
-            ->map(function ($user) {
-                return [
-                    $user->id,
-                    $user->name,
-                    $user->email,
-                    $user->plant_id,
-                    $user->plant->name, // Access the 'Plant Name' through the relationship
-                    $user->department,
-                    $user->license,
-                ];
-            });
+            ->map(fn (Item $item) => [
+                $item->id,
+                $item->name,
+                $item->itemgroup?->code,
+                $item->uom,
+                $item->price,
+                $item->nearest_expiry_date,
+                (int) ($item->available_stock ?? 0),
+                (int) $item->active_batches_count,
+                $item->min_qty,
+                $item->status,
+            ]);
     }
 
     public function headings(): array
     {
         return [
             'ID',
-            'Name',
-            'Email',
-            'Plant ID',
-            'Plant Name', // Add 'Plant Name' to the headings
-            'Department',
-            'License',
+            'Item Name',
+            'Item Group',
+            'UoM',
+            'Moving Average Price',
+            'Nearest Active Expiry',
+            'Total Available Stock',
+            'Active Batches',
+            'Minimum Qty',
+            'Status',
         ];
     }
 }

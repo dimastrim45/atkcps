@@ -206,7 +206,7 @@
                 var templateRow = table.rows[0].cloneNode(true);
 
                 // Reset input values in the new row
-                templateRow.querySelectorAll('input[type="text"], input[type="number"]').forEach(function(input) {
+                templateRow.querySelectorAll('input[type="text"], input[type="number"], input[type="date"]').forEach(function(input) {
                     input.value = "";
                 });
 

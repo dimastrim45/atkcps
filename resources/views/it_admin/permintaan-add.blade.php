@@ -43,7 +43,6 @@
                                             <th>Available Qty</th>
                                             <th>UoM</th>
                                             <th>Price</th>
-                                            <th>Expired Date</th>
                                             <th>Qty</th>
                                             <th>Action</th>
                                         </tr>
@@ -78,8 +77,6 @@
                                             </td>
                                             <td><input class="form-control form-control-sm text-center" type="text"
                                                     name="price[]" id="priceInput" value="" readonly></td>
-                                            <td><input class="form-control form-control-sm text-center" type="date"
-                                                    name="expdate[]" id="expdateInput" value="" readonly></td>
                                             <td><input type="number" name="qty[]"></td>
                                             <td class="d-flex justify-content-center" id="removeBtn">
                                                 <div class="btn-group" role="group"
@@ -213,10 +210,6 @@
                     }) : '';
                 priceInput.value = formattedPrice;
 
-                // Update Expdate input
-                var expdateInput = row.querySelector('input[name="expdate[]"]');
-                expdateInput.value = expdateValues[selectedItem] || '';
-
                 // Update Available Qty input
                 var availqtyInput = row.querySelector('input[name="availqty[]"]');
                 availqtyInput.value = availqtyValues[selectedItem] || '';
@@ -234,15 +227,9 @@
                 @endforeach
             };
 
-            var expdateValues = {
-                @foreach ($items as $item)
-                    '{{ $item->id }}': '{{ $item->expdate }}',
-                @endforeach
-            };
-
             var availqtyValues = {
                 @foreach ($items as $item)
-                    '{{ $item->id }}': '{{ $item->qty }}',
+                    '{{ $item->id }}': '{{ (int) ($item->available_stock ?? 0) }}',
                 @endforeach
             };
 

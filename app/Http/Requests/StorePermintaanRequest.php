@@ -23,9 +23,8 @@ class StorePermintaanRequest extends FormRequest
     {
         return [
             'item_id.*'   => 'required|exists:items,id',
-            'qty.*'       => 'required|numeric|min:0',
+            'qty.*'       => 'required|integer|min:1',
             'price.*'     => 'required|numeric|min:0',
-            'expdate.*'   => 'nullable|date',
             'remarks'     => 'required|string|max:255',
             'duedate.*'   => 'required|date|future_or_today',
         ];

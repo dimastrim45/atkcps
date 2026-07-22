@@ -5,10 +5,16 @@ namespace App\Http\Controllers;
 use App\Models\Selisih;
 use App\Models\Item;
 use App\Models\MovingAverage;
+use App\Models\StockBatch;
+use App\Models\StockBatchMovement;
+use App\Exceptions\InsufficientBatchStockException;
+use App\Services\StockBatchAllocationService;
 use App\Http\Requests\StoreSelisihRequest;
 use App\Http\Requests\UpdateSelisihRequest;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class SelisihController extends Controller
 {
@@ -82,6 +88,8 @@ class SelisihController extends Controller
         // Loop through the items and insert them into the "barang_masuks" table
         $itemIds = $request->input('item_id');
         $qtys = $request->input('qty');
+        $batchNumbers = $request->input('batch_no', []);
+        $expiryDates = $request->input('expiry_date', []);
 
         foreach ($itemIds as $key => $itemId) {
             // Create a new instance of the selisih model for each item
@@ -98,6 +106,8 @@ class SelisihController extends Controller
             // Set the item-specific data
             $selisih->item_id = $itemId;
             $selisih->qty = $qtys[$key];
+            $selisih->batch_no = $batchNumbers[$key] ?? null;
+            $selisih->expiry_date = $expiryDates[$key] ?? null;
 
             // Save the current item to the database
             $selisih->save();
@@ -138,18 +148,68 @@ class SelisihController extends Controller
      */
     public function update(UpdateSelisihRequest $request, Selisih $selisih)
     {
-        // Assuming the form fields are named item_id[], uom[], and qty[]
+        $lineIds = $request->input('selisih_id', []);
         $itemIds = $request->input('item_id');
         $qtys = $request->input('qty');
+        $batchNumbers = $request->input('batch_no', []);
+        $expiryDates = $request->input('expiry_date', []);
 
-        foreach ($itemIds as $index => $itemId) {
-            $selisih = Selisih::findOrFail($itemId); // Assuming $itemId corresponds to Selisih's id
+        DB::transaction(function () use (
+            $selisih,
+            $lineIds,
+            $itemIds,
+            $qtys,
+            $batchNumbers,
+            $expiryDates,
+            $request
+        ) {
+            $documentLines = Selisih::where('docnum', $selisih->docnum)
+                ->lockForUpdate()
+                ->get();
 
-            // Update the Selisih model with the new data
-            $selisih->update([
-                'qty' => $qtys[$index],
-            ]);
-        }
+            if ($documentLines->isEmpty()
+                || $documentLines->contains(fn (Selisih $line) => $line->status !== 'Open')) {
+                throw ValidationException::withMessages([
+                    'selisih_id' => 'Only an Open Selisih document can be edited.',
+                ]);
+            }
+
+            $existingLines = $documentLines->keyBy('id');
+            $keptIds = collect();
+
+            foreach ($itemIds as $index => $itemId) {
+                $lineId = isset($lineIds[$index]) && $lineIds[$index] !== '' ? (int) $lineIds[$index] : null;
+                $line = $lineId ? $existingLines->get($lineId) : null;
+
+                if ($lineId && ! $line) {
+                    throw ValidationException::withMessages(['selisih_id' => 'Invalid Selisih line.']);
+                }
+
+                $values = [
+                    'item_id' => $itemId,
+                    'qty' => $qtys[$index],
+                    'batch_no' => $batchNumbers[$index] ?? null,
+                    'expiry_date' => $expiryDates[$index] ?? null,
+                    'remarks' => $request->input('remarks'),
+                ];
+
+                if ($line) {
+                    $line->update($values);
+                    $keptIds->push($line->id);
+                } else {
+                    $created = Selisih::create(array_merge($values, [
+                        'DocId' => $selisih->DocId,
+                        'docnum' => $selisih->docnum,
+                        'docdate' => $selisih->docdate,
+                        'admin' => $selisih->admin,
+                        'status' => 'Open',
+                    ]));
+                    $keptIds->push($created->id);
+                }
+            }
+
+            $existingLines->whereNotIn('id', $keptIds)->each->delete();
+        });
         
         return redirect(route('selisihs'))->with('success', 'Selisih stock updated');
     }
@@ -167,99 +227,125 @@ class SelisihController extends Controller
      */
     public function reject(Request $request, Selisih $selisih)
     {
-        //
-        Selisih::where('docnum', $selisih->docnum)->update(['status' => 'Rejected']);
+        try {
+            DB::transaction(function () use ($selisih) {
+                $lines = Selisih::where('docnum', $selisih->docnum)->lockForUpdate()->get();
+
+                if ($lines->every(fn (Selisih $line) => $line->status === 'Rejected')) {
+                    return;
+                }
+
+                if ($lines->contains(fn (Selisih $line) => $line->status !== 'Open')) {
+                    throw new \DomainException('Only an Open Selisih document can be rejected.');
+                }
+
+                foreach ($lines as $line) {
+                    $line->update(['status' => 'Rejected']);
+                }
+            });
+        } catch (\DomainException $exception) {
+            return redirect(route('selisihs'))->with('error', $exception->getMessage());
+        }
+
         return redirect(route("selisihs"))->with('success', 'Selisih updated.');
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function approve(Request $request, Selisih $selisih)
+    public function approve(Request $request, Selisih $selisih, StockBatchAllocationService $batchService)
     {
-        // Get the item_ids and corresponding qtys from Selisih table where docnum matches
-        $itemsToUpdate = Selisih::where('docnum', $selisih->docnum)
-        ->select('item_id', 'qty')
-        ->get();
+        try {
+            DB::transaction(function () use ($selisih, $batchService) {
+                $lines = Selisih::where('docnum', $selisih->docnum)
+                    ->orderBy('id')
+                    ->lockForUpdate()
+                    ->get();
 
-        foreach ($itemsToUpdate as $itemToUpdate) {
-            $itemId = $itemToUpdate->item_id;
-            $qty = $itemToUpdate->qty;
-
-            // Update the corresponding item in the "Item" table:
-            $item = Item::find($itemId);
-            if ($item) {
-                // Check if $qty is positive or negative
-                if ($qty > 0) {
-                    // $qty is positive, update Moving Average for itemIn
-                    $lastMovingAverage = MovingAverage::where('itemSaldo_id', $itemId)
-                        ->latest('created_at')
-                        ->first();
-
-                    if ($lastMovingAverage) {
-                        $lastQtySaldo = $lastMovingAverage->qtySaldo;
-                        $lastTotalSaldo = $lastMovingAverage->totalSaldo;
-                    } else {
-                        // You might need to adapt this part based on your application's logic
-                        $lastQtySaldo = $item->qty;
-                        $lastTotalSaldo = $item->qty * $item->price;
-                    }
-
-                    $movingAverage = new MovingAverage();
-                    $movingAverage->itemIn_id = $itemId;
-                    $movingAverage->qtyIn = $qty;
-                    $movingAverage->totalIn = null;
-                    $movingAverage->DocTypeIn = 'Selisih';
-                    $movingAverage->DocNumIn = $selisih->docnum;
-                    $movingAverage->itemSaldo_id = $itemId;
-                    $movingAverage->qtySaldo = $lastQtySaldo + $qty;
-                    $movingAverage->totalSaldo = $lastTotalSaldo;
-                    $currentDate = Carbon::now()->format('Y-m-d');
-                    $movingAverage->docdate = $currentDate;
-                    $movingAverage->save();
-
-                    // Set the item's qty to the qty from Selisih
-                    $item->qty = $item->qty+$qty;
-                    $item->price = $lastTotalSaldo/($lastQtySaldo + $qty);
-                    $item->save();
-
-                } elseif ($qty < 0) {
-                    // $qty is negative, update Moving Average for itemOut
-                    $lastMovingAverage = MovingAverage::where('itemSaldo_id', $itemId)
-                        ->latest('created_at')
-                        ->first();
-
-                    if ($lastMovingAverage) {
-                        $lastQtySaldo = $lastMovingAverage->qtySaldo;
-                        $lastTotalSaldo = $lastMovingAverage->totalSaldo;
-                    } else {
-                        // You might need to adapt this part based on your application's logic
-                        $lastQtySaldo = $item->qty;
-                        $lastTotalSaldo = $item->qty * $item->price;
-                    }
-
-                    $movingAverage = new MovingAverage();
-                    $movingAverage->itemOut_id = $itemId;
-                    $movingAverage->qtyOut = abs($qty); // Make sure qtyOut is positive
-                    $movingAverage->totalOut = null;
-                    $movingAverage->DocTypeOut = 'Selisih';
-                    $movingAverage->DocNumOut = $selisih->docnum;
-                    $movingAverage->itemSaldo_id = $itemId;
-                    $movingAverage->qtySaldo = $lastQtySaldo + $qty;
-                    $movingAverage->totalSaldo = $lastTotalSaldo;
-                    $currentDate = Carbon::now()->format('Y-m-d');
-                    $movingAverage->docdate = $currentDate;
-                    $movingAverage->save();
-
-                    // Set the item's qty to the qty from Selisih
-                    $item->qty = $item->qty+$qty;
-                    $item->price = $lastTotalSaldo/($lastQtySaldo + $qty);
-                    $item->save();
+                if ($lines->every(fn (Selisih $line) => $line->status === 'Approved')) {
+                    throw new \DomainException('Selisih has already been approved. No stock was changed.');
                 }
-            }
+
+                if ($lines->contains(fn (Selisih $line) => $line->status !== 'Open')) {
+                    throw new \DomainException('Only an Open Selisih document can be approved.');
+                }
+
+                foreach ($lines as $line) {
+                    $item = Item::whereKey($line->item_id)->lockForUpdate()->firstOrFail();
+                    $qty = (int) $line->qty;
+                    [$lastQty, $lastTotal] = $this->lastValuation($item);
+                    $newQty = $lastQty + $qty;
+
+                    if ($qty > 0) {
+                        $batch = StockBatch::create([
+                            'item_id' => $item->id,
+                            'barang_masuk_id' => null,
+                            'source_type' => 'stock_adjustment',
+                            'source_id' => $line->id,
+                            'batch_no' => $line->batch_no,
+                            'received_date' => $line->docdate,
+                            'expiry_date' => $line->expiry_date,
+                            'initial_qty' => $qty,
+                            'remaining_qty' => $qty,
+                            'unit_cost' => 0,
+                            'status' => StockBatch::STATUS_ACTIVE,
+                        ]);
+
+                        StockBatchMovement::create([
+                            'item_id' => $item->id,
+                            'stock_batch_id' => $batch->id,
+                            'source_type' => 'stock_adjustment',
+                            'source_id' => $line->id,
+                            'movement_type' => 'in',
+                            'qty' => $qty,
+                            'unit_cost' => 0,
+                        ]);
+                    } else {
+                        $batchService->consumeForAdjustment($item, abs($qty), $line);
+                    }
+
+                    MovingAverage::create([
+                        'itemIn_id' => $qty > 0 ? $item->id : null,
+                        'qtyIn' => $qty > 0 ? $qty : null,
+                        'totalIn' => null,
+                        'DocTypeIn' => $qty > 0 ? 'Selisih' : null,
+                        'DocNumIn' => $qty > 0 ? $line->docnum : null,
+                        'itemOut_id' => $qty < 0 ? $item->id : null,
+                        'qtyOut' => $qty < 0 ? abs($qty) : null,
+                        'totalOut' => null,
+                        'DocTypeOut' => $qty < 0 ? 'Selisih' : null,
+                        'DocNumOut' => $qty < 0 ? $line->docnum : null,
+                        'itemSaldo_id' => $item->id,
+                        'qtySaldo' => $newQty,
+                        'totalSaldo' => $lastTotal,
+                        'docdate' => now()->toDateString(),
+                    ]);
+
+                    $item->qty = (int) $item->qty + $qty;
+                    $item->price = $newQty > 0 ? $lastTotal / $newQty : 0;
+                    $item->save();
+                    $line->update(['status' => 'Approved']);
+                }
+            });
+        } catch (InsufficientBatchStockException $exception) {
+            throw ValidationException::withMessages(['qty' => $exception->getMessage()]);
+        } catch (\DomainException $exception) {
+            return redirect(route('selisihs'))->with('error', $exception->getMessage());
         }
-        Selisih::where('docnum', $selisih->docnum)->update(['status' => 'Approved']);
-        return redirect(route("selisihs"))->with('success', 'Selisih updated.');
+
+        return redirect(route('selisihs'))->with('success', 'Selisih updated.');
+    }
+
+    private function lastValuation(Item $item): array
+    {
+        $lastMovingAverage = MovingAverage::where('itemSaldo_id', $item->id)
+            ->latest('id')
+            ->lockForUpdate()
+            ->first();
+
+        return $lastMovingAverage
+            ? [(int) $lastMovingAverage->qtySaldo, (float) $lastMovingAverage->totalSaldo]
+            : [(int) $item->qty, (float) $item->qty * (float) $item->price];
     }
 
 
