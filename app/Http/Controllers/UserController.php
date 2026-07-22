@@ -2,6 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Chat;
+use App\Models\Feedback;
+use App\Models\Pengeluaran;
+use App\Models\Permintaan;
 use App\Models\User;
 use App\Models\Plant;
 use Illuminate\Http\Request;
@@ -65,15 +69,20 @@ class UserController extends Controller
     // delete selected user
     public function delete(User $user)
     {
+        $hasTransactions = Chat::where('user_id', $user->id)->exists()
+            || Feedback::where('user_id', $user->id)->exists()
+            || Pengeluaran::where('user_id', $user->id)->exists()
+            || Permintaan::where('user_id', $user->id)->exists();
+
+        if ($hasTransactions) {
+            return redirect()->back()->with(
+                'error',
+                'Pengguna tidak dapat dihapus karena memiliki riwayat transaksi.'
+            );
+        }
+
         $user->delete();
-        return redirect()->back()->with('success', 'User Deleted.');
-        // if ($user->permintaan->isEmpty()) {
-        //     // If there are no Permintaan associated with the user, you can proceed with deletion.
-        //     $user->delete();
-        //     return redirect()->back()->with('success', 'User Deleted.');
-        // } else {
-        //     // If there are associated Permintaan, show an error message or take appropriate action.
-        //     return redirect()->back()->with('error', 'User has associated Permintaan and cannot be deleted.');
-        // }
+
+        return redirect()->back()->with('success', 'Pengguna berhasil dihapus.');
     }
 }
