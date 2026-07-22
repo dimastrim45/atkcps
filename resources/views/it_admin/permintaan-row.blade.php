@@ -10,6 +10,8 @@
         <td class="d-flex justify-content-center">
             <div class="btn-group" role="group" aria-label="Basic mixed styles example">
                 @if ($permintaan->status == 'Open')
+                    <a href="{{ route('pengeluaranadd', ['permintaan_docnum' => $permintaan->docnum]) }}"
+                        class="btn btn-primary mr-2">Create Pengeluaran</a>
                     <form action="/permintaan/reject/{{ $permintaan->docnum }}" method="POST">
                         @method('PUT')
                         @csrf
