@@ -25,7 +25,7 @@ class StorePengeluaranRequest extends FormRequest
             //
             'item_id.*'   => 'required|exists:items,id',
             'qty.*'       => 'required|numeric|min:0',
-            'remarks'     => 'nullable|string|max:255',
+            'remarks'     => 'required|string|max:255',
             // 'duedate'     => 'required|date',
         ];
     }
