@@ -11,6 +11,7 @@ use App\Models\StockBatch;
 use App\Models\ItemGroup;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use Carbon\CarbonImmutable;
 
 
 class HomeController extends Controller
@@ -47,7 +48,7 @@ class HomeController extends Controller
     // admin
     public function indexadminit()
     {
-        $today = Carbon::today();
+        $today = CarbonImmutable::today();
         $threeDaysAgo = $today->subDays(3);
 
         // Query to get user count
@@ -142,6 +143,27 @@ class HomeController extends Controller
             ->where('expiry_date', '<', now()->toDateString())
             ->count();
 
+        $expiringBatches = StockBatch::query()
+            ->with('item')
+            ->where('status', StockBatch::STATUS_ACTIVE)
+            ->where('remaining_qty', '>', 0)
+            ->whereNotNull('expiry_date')
+            ->whereDate('expiry_date', '>=', $today->toDateString())
+            ->whereDate('expiry_date', '<=', $today->addDays(30)->toDateString())
+            ->orderBy('expiry_date')
+            ->orderBy('received_date')
+            ->orderBy('id')
+            ->get();
+
+        $itemsBelowMinimum = Item::query()
+            ->withSum([
+                'stockBatches as available_stock' => fn ($query) => $query->available($today->toDateString()),
+            ], 'remaining_qty')
+            ->get()
+            ->filter(fn (Item $item) => (int) ($item->available_stock ?? 0) < (int) $item->min_qty)
+            ->sortByDesc(fn (Item $item) => (int) $item->min_qty - (int) ($item->available_stock ?? 0))
+            ->values();
+
         return view('it_admin.home',[
             'title' => 'adminhome',
             'userCount' => $userCount,
@@ -157,6 +179,9 @@ class HomeController extends Controller
             'overduePermintaanUser' => $countOVPUser,
             'closedPermintaanUser' => $countCPUser,
             'expiredBatchCount' => $expiredBatchCount,
+            'expiringBatches' => $expiringBatches,
+            'itemsBelowMinimum' => $itemsBelowMinimum,
+            'dashboardDate' => $today,
         ]);
     }
 

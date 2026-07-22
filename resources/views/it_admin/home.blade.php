@@ -15,6 +15,19 @@
             border-radius: 50%;
             color: white;
         }
+
+        .dashboard-table-scroll {
+            max-height: 360px;
+            overflow: auto;
+        }
+
+        .dashboard-table-scroll thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: #f4f6f9;
+            white-space: nowrap;
+        }
     </style>
     <!-- Content Header (Page header) -->
     <div class="content-header">
@@ -250,6 +263,107 @@
                         </div>
                     </div>
                 @endif
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-lg-6 col-12 mb-3 mb-lg-0">
+                    <div class="card card-warning h-100">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="bi bi-clock-history mr-1"></i>
+                                Batches Expiring Within 30 Days
+                            </h3>
+                        </div>
+                        <div class="card-body p-0 dashboard-table-scroll">
+                            <table class="table table-sm table-hover mb-0 text-center">
+                                <thead>
+                                    <tr>
+                                        <th>Item</th>
+                                        <th>Batch</th>
+                                        <th>Expiry Date</th>
+                                        <th>Days Left</th>
+                                        <th>Remaining Qty</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse ($expiringBatches as $batch)
+                                        @php
+                                            $daysLeft = $dashboardDate->diffInDays($batch->expiry_date);
+                                        @endphp
+                                        <tr>
+                                            <td class="text-left">{{ $batch->item->name }}</td>
+                                            <td>{{ $batch->batch_no ?: '-' }}</td>
+                                            <td>{{ $batch->expiry_date->format('d-m-Y') }}</td>
+                                            <td>
+                                                <span class="badge {{ $daysLeft <= 7 ? 'badge-danger' : 'badge-warning' }}">
+                                                    {{ $daysLeft }}
+                                                </span>
+                                            </td>
+                                            <td>{{ $batch->remaining_qty }}</td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="5" class="py-4 text-muted">
+                                                No active batches expire within the next 30 days.
+                                            </td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="card-footer py-2 text-muted">
+                            {{ $expiringBatches->count() }} batch(es)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-12">
+                    <div class="card card-danger h-100">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="bi bi-exclamation-triangle mr-1"></i>
+                                Items Below Minimum Quantity
+                            </h3>
+                        </div>
+                        <div class="card-body p-0 dashboard-table-scroll">
+                            <table class="table table-sm table-hover mb-0 text-center">
+                                <thead>
+                                    <tr>
+                                        <th>Item</th>
+                                        <th>UoM</th>
+                                        <th>Minimum Qty</th>
+                                        <th>Available Qty</th>
+                                        <th>Shortage</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse ($itemsBelowMinimum as $item)
+                                        @php
+                                            $availableStock = (int) ($item->available_stock ?? 0);
+                                            $shortage = (int) $item->min_qty - $availableStock;
+                                        @endphp
+                                        <tr>
+                                            <td class="text-left">{{ $item->name }}</td>
+                                            <td>{{ $item->uom }}</td>
+                                            <td>{{ (int) $item->min_qty }}</td>
+                                            <td>{{ $availableStock }}</td>
+                                            <td><span class="badge badge-danger">{{ $shortage }}</span></td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="5" class="py-4 text-muted">
+                                                No items are below their minimum quantity.
+                                            </td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="card-footer py-2 text-muted">
+                            {{ $itemsBelowMinimum->count() }} item(s)
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- /.row -->
