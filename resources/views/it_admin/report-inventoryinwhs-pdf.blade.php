@@ -30,10 +30,18 @@
         .custom-table td {
             background-color: #fff;
         }
+
+        .printed-date {
+            margin: 0 0 8px;
+            text-align: right;
+            font-size: 12px;
+        }
     </style>
 </head>
 
 <body>
+    <p class="printed-date">Printed Date: {{ $printedAt->format('d-m-Y') }}</p>
+
     <div style="text-align: center;">
         <h3>Inventory In Warehouse Report</h3>
     </div>

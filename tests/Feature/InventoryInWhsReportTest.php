@@ -7,6 +7,7 @@ use App\Models\Item;
 use App\Models\ItemGroup;
 use App\Models\StockBatch;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Maatwebsite\Excel\Facades\Excel;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
@@ -15,6 +16,20 @@ use Tests\TestCase;
 class InventoryInWhsReportTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_inventory_pdf_shows_the_printed_date_on_the_first_page_header(): void
+    {
+        $html = view('it_admin.report-inventoryinwhs-pdf', [
+            'inventoryData' => [],
+            'printedAt' => Carbon::parse('2026-07-22 14:30:00', 'Asia/Jakarta'),
+        ])->render();
+
+        $this->assertStringContainsString('Printed Date: 22-07-2026', $html);
+        $this->assertLessThan(
+            strpos($html, 'Inventory In Warehouse Report'),
+            strpos($html, 'Printed Date: 22-07-2026')
+        );
+    }
 
     public function test_inventory_report_displays_batch_summary_and_uses_its_own_output_routes(): void
     {

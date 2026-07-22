@@ -432,6 +432,7 @@ class ReportController extends Controller
         $pdf = PDF::loadview('it_admin.report-inventoryinwhs-pdf', [
             'title' => 'Inventory in Warehouse',
             'inventoryData' => $this->inventoryInWhsData(),
+            'printedAt' => now(),
         ])->setOptions(['defaultFont' => 'sans-serif'])
             ->setPaper('a4', 'landscape');
 
