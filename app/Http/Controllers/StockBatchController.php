@@ -13,6 +13,10 @@ class StockBatchController extends Controller
 
     public function index(Request $request)
     {
+        $perPageOptions = [10, 20, 30, 50, 100];
+        $perPage = (int) $request->query('per_page', 30);
+        $perPage = in_array($perPage, $perPageOptions, true) ? $perPage : 30;
+
         $query = StockBatch::query()->with(['item', 'barangMasuk']);
         $this->applyIndexSort($query, $request, [
             'id' => 'stock_batches.id',
@@ -30,11 +34,13 @@ class StockBatchController extends Controller
             'remaining_qty' => 'stock_batches.remaining_qty',
             'status' => 'stock_batches.status',
         ], 'item');
-        $batches = $query->paginate(30)->withQueryString();
+        $batches = $query->paginate($perPage)->withQueryString();
 
         return view('it_admin.stock-batches-index', [
             'title' => 'stock-batches',
             'batches' => $batches,
+            'perPage' => $perPage,
+            'perPageOptions' => $perPageOptions,
         ]);
     }
 }

@@ -10,6 +10,33 @@
     <div class="content">
         <div class="container-fluid">
             <div class="card">
+                <div class="card-header d-flex flex-wrap align-items-center justify-content-between">
+                    <form method="GET" action="{{ route('stock-batches.index') }}" class="form-inline mb-0">
+                        @foreach (request()->except(['per_page', 'page']) as $name => $value)
+                            @if (is_scalar($value))
+                                <input type="hidden" name="{{ $name }}" value="{{ $value }}">
+                            @endif
+                        @endforeach
+
+                        <label for="stockBatchesPerPage" class="mr-2 mb-0">Show</label>
+                        <select id="stockBatchesPerPage" name="per_page" class="form-control form-control-sm mr-2"
+                            onchange="this.form.submit()">
+                            @foreach ($perPageOptions as $option)
+                                <option value="{{ $option }}" @selected($perPage === $option)>
+                                    {{ $option }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <span>rows per page</span>
+                        <noscript>
+                            <button type="submit" class="btn btn-primary btn-sm ml-2">Apply</button>
+                        </noscript>
+                    </form>
+
+                    <span class="text-muted">
+                        Showing {{ $batches->firstItem() ?? 0 }}–{{ $batches->lastItem() ?? 0 }} of {{ $batches->total() }}
+                    </span>
+                </div>
                 <div class="card-body p-0 table-responsive">
                     <table class="table table-striped text-center">
                         <thead>
