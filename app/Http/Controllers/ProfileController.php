@@ -36,7 +36,6 @@ class ProfileController extends Controller
             'email' => $request->email,
             'plant_id' => $request->plant_id,
             'department' => $request->department,
-            'license' => $request->license,
         ]);
 
         return redirect()->back()->with('success', 'Profile updated.');

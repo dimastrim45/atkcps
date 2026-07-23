@@ -119,7 +119,7 @@ class ReportTableSortingTest extends TestCase
             ->assertSeeInOrder(['REQ-AAA-1', 'REQ-AAA-2', 'REQ-ZZZ'])
             ->assertSee('sort=duedate', false);
 
-        $this->get(route('permintaan-byreq-report', [
+        $this->get(route('permintaan-byreq-report', $dateFilters + [
             'requester_id' => $aRequester->id,
             'sort' => 'docnum',
             'direction' => 'desc',
@@ -133,7 +133,7 @@ class ReportTableSortingTest extends TestCase
             ->assertSeeInOrder(['OUT-ZZZ', 'OUT-AAA-1'])
             ->assertSee('sort=allocated_batches', false);
 
-        $this->get(route('pengeluaran-byreq-report', [
+        $this->get(route('pengeluaran-byreq-report', $dateFilters + [
             'requester_id' => $aRequester->id,
             'sort' => 'qty',
             'direction' => 'asc',

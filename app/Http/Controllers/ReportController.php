@@ -192,13 +192,14 @@ class ReportController extends Controller
         return Excel::download(new PermintaanByDateReportExport($request), 'PermintaanByDateReport.xlsx');
     }
     public function PermintaanByReq(Request $request){
-        // Get the requester values from the request
-        $requester_id = $request->input('requester_id');
-        $requester = User::where('id', $requester_id)->first();
+        $filters = $this->validateRequesterDateFilters($request);
+        $requester = User::findOrFail($filters['requester_id']);
 
-        /// Query the Permintaan model to retrieve data where user_id matches requester
         $permintaans = $this->applyCollectionSort(
-            Permintaan::with(['user', 'item'])->where('user_id', $requester_id)->get(),
+            Permintaan::with(['user', 'item'])
+                ->where('user_id', $requester->id)
+                ->whereBetween('docdate', [$filters['fromDate'], $filters['toDate']])
+                ->get(),
             $request,
             $this->permintaanReportSortColumns()
         );
@@ -213,26 +214,33 @@ class ReportController extends Controller
             'title' => 'Permintaan List By Requester Report',
             'permintaans' => $permintaans,
             'requester' => $requester,
+            'fromDate' => $filters['fromDate'],
+            'toDate' => $filters['toDate'],
         ]);
     }
     public function PermintaanByReq_print_pdf(Request $request)
     {
-        // Get the requester values from the request
-        $requester_id = $request->input('requester_id');
-        $requester = User::where('id', $requester_id)->first();
+        $filters = $this->validateRequesterDateFilters($request);
+        $requester = User::findOrFail($filters['requester_id']);
 
-        /// Query the Permintaan model to retrieve data where user_id matches requester
-        $permintaans = Permintaan::where('user_id', $requester_id)->get();
+        $permintaans = Permintaan::with(['user', 'item'])
+            ->where('user_id', $requester->id)
+            ->whereBetween('docdate', [$filters['fromDate'], $filters['toDate']])
+            ->get();
     
         $pdf = PDF::loadview('it_admin.report-permintaan-byreq-pdf',[
             'title' => 'Permintaan List By Requester Report',
             'permintaans' => $permintaans,
             'requester' => $requester,
+            'fromDate' => $filters['fromDate'],
+            'toDate' => $filters['toDate'],
         ])->setOptions(['defaultFont' => 'sans-serif']);
         return $pdf->stream();
     }
     public function exportToExcelPermintaanByReq(Request $request)
     {
+        $this->validateRequesterDateFilters($request);
+
         return Excel::download(new PermintaanByReqReportExport($request), 'PermintaanByReqReport.xlsx');
     }
     
@@ -281,13 +289,12 @@ class ReportController extends Controller
         return Excel::download(new PengeluaranByDateReportExport($request), 'PengeluaranByDateReport.xlsx');
     }
     public function PengeluaranByReq(Request $request){
-        // Get the requester values from the request
-        $requester_id = $request->input('requester_id');
-        // $requester = User::where('id', $requester_id)->first();
+        $filters = $this->validateRequesterDateFilters($request);
+        $requester = User::findOrFail($filters['requester_id']);
 
-        /// Query the Pengeluaran model to retrieve data where user_id matches requester
         $pengeluarans = $this->applyCollectionSort(
-            Pengeluaran::where('requester_id', $requester_id)
+            Pengeluaran::where('requester_id', $requester->id)
+                ->whereBetween('docdate', [$filters['fromDate'], $filters['toDate']])
                 ->with(['item', 'requester.plant', 'pengeluaranBatchAllocations.stockBatch'])
                 ->get(),
             $request,
@@ -301,14 +308,19 @@ class ReportController extends Controller
         }
     
         return view('it_admin.report-pengeluaran-byreq-index', [
-            'title' => 'Pengeluaran List By Date Report',
+            'title' => 'Pengeluaran List By Requester Report',
             'pengeluarans' => $pengeluarans,
+            'requester' => $requester,
+            'fromDate' => $filters['fromDate'],
+            'toDate' => $filters['toDate'],
         ]);
     }
     public function PengeluaranByReq_print_pdf(Request $request)
     {
-        $requester = User::findOrFail($request->input('requester_id'));
+        $filters = $this->validateRequesterDateFilters($request);
+        $requester = User::findOrFail($filters['requester_id']);
         $pengeluarans = Pengeluaran::where('requester_id', $requester->id)
+            ->whereBetween('docdate', [$filters['fromDate'], $filters['toDate']])
             ->with(['item', 'requester.plant', 'pengeluaranBatchAllocations.stockBatch'])
             ->get();
     
@@ -316,11 +328,15 @@ class ReportController extends Controller
             'title' => 'Pengeluaran List By Requester Report',
             'pengeluarans' => $pengeluarans,
             'requester' => $requester,
+            'fromDate' => $filters['fromDate'],
+            'toDate' => $filters['toDate'],
         ])->setOptions(['defaultFont' => 'sans-serif']);
         return $pdf->stream();
     }
     public function exportToExcelPengeluaranByReq(Request $request)
     {
+        $this->validateRequesterDateFilters($request);
+
         return Excel::download(new PengeluaranByReqReportExport($request), 'PengeluaranByReqReport.xlsx');
     }
 
@@ -712,5 +728,16 @@ class ReportController extends Controller
             'date' => 'docdate',
             'time' => 'created_at',
         ];
+    }
+
+    private function validateRequesterDateFilters(Request $request): array
+    {
+        return $request->validate([
+            'fromDate' => ['required', 'date'],
+            'toDate' => ['required', 'date', 'after_or_equal:fromDate'],
+            'requester_id' => ['required', 'integer', 'exists:users,id'],
+        ], [
+            'toDate.after_or_equal' => 'Date To must be on or after Date From.',
+        ]);
     }
 }

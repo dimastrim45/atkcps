@@ -35,6 +35,15 @@
                     {{ session('error') }}
                 </div>
             @endif
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    <ul class="mb-0">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
             <div class="row">
                 <div class="col-lg-12">
                     {{-- the body --}}
@@ -222,10 +231,22 @@
                             @csrf
                             <div class="modal-body" class="">
                                 <div class="form-group">
-                                    <label for="requester">From Date</label>
-                                    <select name="requester_id" id="requester_id" class="form-control">
+                                    <label for="permintaanRequesterFromDate">Date From</label>
+                                    <input type="date" class="form-control" id="permintaanRequesterFromDate"
+                                        name="fromDate" value="{{ old('fromDate') }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="permintaanRequesterToDate">Date To</label>
+                                    <input type="date" class="form-control" id="permintaanRequesterToDate"
+                                        name="toDate" value="{{ old('toDate') }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="permintaanRequesterUser">User</label>
+                                    <select name="requester_id" id="permintaanRequesterUser" class="form-control" required>
                                         @foreach ($users as $user)
-                                            <option value="{{ $user->id }}">{{ $user->name }}</option>
+                                            <option value="{{ $user->id }}" @selected(old('requester_id') == $user->id)>
+                                                {{ $user->name }}
+                                            </option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -287,10 +308,22 @@
                             @csrf
                             <div class="modal-body" class="">
                                 <div class="form-group">
-                                    <label for="requester">From Date</label>
-                                    <select name="requester_id" id="requester_id" class="form-control">
+                                    <label for="pengeluaranRequesterFromDate">Date From</label>
+                                    <input type="date" class="form-control" id="pengeluaranRequesterFromDate"
+                                        name="fromDate" value="{{ old('fromDate') }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pengeluaranRequesterToDate">Date To</label>
+                                    <input type="date" class="form-control" id="pengeluaranRequesterToDate"
+                                        name="toDate" value="{{ old('toDate') }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pengeluaranRequesterUser">User</label>
+                                    <select name="requester_id" id="pengeluaranRequesterUser" class="form-control" required>
                                         @foreach ($users as $user)
-                                            <option value="{{ $user->id }}">{{ $user->name }}</option>
+                                            <option value="{{ $user->id }}" @selected(old('requester_id') == $user->id)>
+                                                {{ $user->name }}
+                                            </option>
                                         @endforeach
                                     </select>
                                 </div>

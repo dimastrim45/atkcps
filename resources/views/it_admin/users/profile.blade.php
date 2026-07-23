@@ -187,23 +187,13 @@
                                     <div class="form-group">
                                         <label for="license">License</label>
                                         <div class="input-group mb-3">
-                                            <select type="text" name="license"
+                                            <select id="license" name="license"
                                                 class="form-control @error('license') is-invalid @enderror"
-                                                placeholder="{{ __('License') }}"
-                                                value="{{ old('license', auth()->user()->license) }}" required>
+                                                disabled aria-disabled="true">
                                                 <option value="administrator"
-                                                    {{ auth()->user()->license == 'administrator' ? 'selected' : '' }}>
+                                                    selected>
                                                     Administrator
                                                 </option>
-                                                <option value="staff"
-                                                    {{ auth()->user()->license == 'staff' ? 'selected' : '' }}>
-                                                    Staff</option>
-                                                <option value="hradmin"
-                                                    {{ auth()->user()->license == 'hradmin' ? 'selected' : '' }}>
-                                                    HR Admin</option>
-                                                <option value="manager"
-                                                    {{ auth()->user()->license == 'manager' ? 'selected' : '' }}>
-                                                    Manager</option>
                                             </select>
                                             <div class="input-group-append">
                                                 <div class="input-group-text">

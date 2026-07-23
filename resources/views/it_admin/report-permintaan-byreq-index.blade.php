@@ -7,11 +7,16 @@
             <div class="row mb-2">
                 <div class="col-sm-6">
                     <h1 class="m-0">{{ __('List Permintaan By Requester ') . $requester->name }}</h1>
+                    <p class="mb-0 text-muted">
+                        {{ date('d-m-Y', strtotime($fromDate)) }} - {{ date('d-m-Y', strtotime($toDate)) }}
+                    </p>
                 </div>
                 <div class="col-sm-6 float-right text-right">
                     <div class="pl-3">
                         <form method="GET" action="{{ route('permintaan-byreq-report.print-pdf') }}" target="_blank" class="d-inline">
                             <input type="hidden" name="requester_id" value="{{ $requester->id }}">
+                            <input type="hidden" name="fromDate" value="{{ $fromDate }}">
+                            <input type="hidden" name="toDate" value="{{ $toDate }}">
                             <button type="submit" class="btn btn-primary">
                                 <i class="bi bi-printer pr-1"></i> Print
                             </button>
@@ -19,6 +24,8 @@
                         <form method="GET" action="{{ route('permintaan-byreq-report.export-excel') }}" target="_blank"
                             class="d-inline">
                             <input type="hidden" name="requester_id" value="{{ $requester->id }}">
+                            <input type="hidden" name="fromDate" value="{{ $fromDate }}">
+                            <input type="hidden" name="toDate" value="{{ $toDate }}">
                             <button type="submit" class="btn btn-primary">
                                 <i class="bi bi-printer pr-1"></i> Export
                             </button>

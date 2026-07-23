@@ -43,7 +43,8 @@
     </style>
     <!-- Content Header (Page header) -->
     <center>
-        <h3 class=" p-2"><b>{{ __('List Pengeluaran By Reequester ') . $requester->name }}</b></h3>
+        <h3 class=" p-2"><b>{{ __('List Pengeluaran By Requester ') . $requester->name }}</b></h3>
+        <p>{{ date('d-m-Y', strtotime($fromDate)) }} - {{ date('d-m-Y', strtotime($toDate)) }}</p>
     </center> <!-- /.content-header -->
 
     <!-- Main content -->

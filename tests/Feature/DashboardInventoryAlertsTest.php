@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\StockBatch;
 use Carbon\Carbon;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\CreatesInventoryFixtures;
 use Tests\TestCase;
@@ -16,13 +17,16 @@ class DashboardInventoryAlertsTest extends TestCase
     protected function tearDown(): void
     {
         Carbon::setTestNow();
+        CarbonImmutable::setTestNow();
 
         parent::tearDown();
     }
 
     public function test_dashboard_shows_upcoming_batch_expiry_and_below_minimum_stock_tables(): void
     {
-        Carbon::setTestNow(Carbon::parse('2026-07-22 09:00:00', 'Asia/Jakarta'));
+        $testNow = Carbon::parse('2026-07-22 09:00:00', 'Asia/Jakarta');
+        Carbon::setTestNow($testNow);
+        CarbonImmutable::setTestNow($testNow);
 
         $user = $this->createInventoryUser();
         $lowItem = $this->createInventoryItem([
