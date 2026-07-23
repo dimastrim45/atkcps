@@ -90,6 +90,11 @@ class ItemGroupSeeder extends Seeder
                 'isQCT' => false,
             ],
         ];
-        \DB::table('item_groups')->insert($itemgroups);
+        foreach ($itemgroups as $itemgroup) {
+            \DB::table('item_groups')->updateOrInsert(
+                ['code' => $itemgroup['code']],
+                $itemgroup
+            );
+        }
     }
 }

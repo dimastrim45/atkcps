@@ -79,6 +79,11 @@ class PlantSeeder extends Seeder
             ],
             // Add more plant data as needed
         ];
-        \DB::table('plants')->insert($plants);
+        foreach ($plants as $plant) {
+            \DB::table('plants')->updateOrInsert(
+                ['code' => $plant['code']],
+                $plant
+            );
+        }
     }
 }

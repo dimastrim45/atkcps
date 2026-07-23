@@ -18,6 +18,8 @@ class DatabaseSeeder extends Seeder
             PlantSeeder::class,
             UserSeeder::class,
             ItemGroupSeeder::class,
+            ItemSeeder::class,
+            BarangMasukSeeder::class,
         ]);
     }
 }
