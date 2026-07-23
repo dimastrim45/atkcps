@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Exports\InventoryBatchReportExport;
 use App\Models\StockBatch;
+use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Maatwebsite\Excel\Facades\Excel;
 use Tests\Concerns\CreatesInventoryFixtures;
@@ -13,6 +14,20 @@ class InventoryBatchReportTest extends TestCase
 {
     use CreatesInventoryFixtures;
     use RefreshDatabase;
+
+    public function test_inventory_batch_pdf_shows_printed_date_above_the_report_title(): void
+    {
+        $html = view('it_admin.report-inventory-batch-pdf', [
+            'inventoryBatches' => [],
+            'printedAt' => Carbon::parse('2026-07-23 10:15:00', 'Asia/Jakarta'),
+        ])->render();
+
+        $this->assertStringContainsString('Printed Date: 23-07-2026', $html);
+        $this->assertLessThan(
+            strpos($html, 'Inventory Batch Report'),
+            strpos($html, 'Printed Date: 23-07-2026')
+        );
+    }
 
     public function test_report_only_shows_batches_with_remaining_warehouse_quantity(): void
     {

@@ -77,6 +77,8 @@
     </div>
     <!-- ./wrapper -->
 
+    @include('partials.crud-submit-loader')
+
     <!-- REQUIRED SCRIPTS -->
 
     @vite('resources/js/app.js')

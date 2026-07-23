@@ -542,6 +542,7 @@ class ReportController extends Controller
         $pdf = PDF::loadview('it_admin.report-inventory-batch-pdf', [
             'title' => 'Inventory Batch Report',
             'inventoryBatches' => $this->inventoryBatchData(),
+            'printedAt' => now(),
         ])->setOptions(['defaultFont' => 'sans-serif'])
             ->setPaper('a3', 'landscape');
 

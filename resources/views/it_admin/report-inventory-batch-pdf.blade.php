@@ -8,9 +8,11 @@
         table { width: 100%; border-collapse: collapse; }
         th, td { padding: 5px; border: 1px solid #ccc; text-align: center; }
         th { background-color: #f2f2f2; }
+        .printed-date { margin: 0 0 8px; text-align: right; font-size: 12px; }
     </style>
 </head>
 <body>
+    <p class="printed-date">Printed Date: {{ $printedAt->format('d-m-Y') }}</p>
     <h3>Inventory Batch Report</h3>
     <table>
         <thead>
