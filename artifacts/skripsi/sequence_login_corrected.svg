@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="550" viewBox="0 0 1400 550">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#16324f"/>
+    </marker>
+    <marker id="openArrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3 L0,6" fill="none" stroke="#16324f" stroke-width="1.5"/>
+    </marker>
+    <style>
+      .box { fill:#eaf3fb; stroke:#16324f; stroke-width:2.5; rx:8; }
+      .lifeline { stroke:#52708d; stroke-width:2; stroke-dasharray:8 8; }
+      .activation { fill:#49b6dd; stroke:#16324f; stroke-width:1.5; }
+      .message { stroke:#16324f; stroke-width:2.2; fill:none; marker-end:url(#arrow); }
+      .return { stroke:#16324f; stroke-width:2; stroke-dasharray:7 6; fill:none; marker-end:url(#openArrow); }
+      .head { font:700 29px Arial, sans-serif; fill:#102a43; text-anchor:middle; }
+      .label { font:25px Arial, sans-serif; fill:#102a43; text-anchor:middle; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="550" fill="#ffffff"/>
+
+  <rect class="box" x="55" y="22" width="210" height="62"/>
+  <text class="head" x="160" y="61">Pengguna</text>
+
+  <rect class="box" x="350" y="22" width="250" height="62"/>
+  <text class="head" x="475" y="61">Halaman Login</text>
+
+  <rect class="box" x="720" y="14" width="280" height="78"/>
+  <text class="head" x="860" y="49">LoginController</text>
+  <text class="label" x="860" y="78">dan Laravel Auth</text>
+
+  <rect class="box" x="1130" y="22" width="220" height="62"/>
+  <text class="head" x="1240" y="61">Database</text>
+
+  <line class="lifeline" x1="160" y1="84" x2="160" y2="540"/>
+  <line class="lifeline" x1="475" y1="84" x2="475" y2="540"/>
+  <line class="lifeline" x1="860" y1="92" x2="860" y2="540"/>
+  <line class="lifeline" x1="1240" y1="84" x2="1240" y2="540"/>
+
+  <rect class="activation" x="466" y="129" width="18" height="411"/>
+  <rect class="activation" x="851" y="268" width="18" height="272"/>
+  <rect class="activation" x="1231" y="382" width="18" height="88"/>
+
+  <line class="message" x1="160" y1="135" x2="466" y2="135"/>
+  <text class="label" x="313" y="124">1. Buka halaman login</text>
+
+  <line class="return" x1="466" y1="180" x2="160" y2="180"/>
+  <text class="label" x="313" y="169">2. Tampilkan form login</text>
+
+  <line class="message" x1="160" y1="225" x2="466" y2="225"/>
+  <text class="label" x="313" y="214">3. Isi email dan password</text>
+
+  <line class="message" x1="484" y1="273" x2="851" y2="273"/>
+  <text class="label" x="667" y="262">4. POST /login + token CSRF</text>
+
+  <path class="message" d="M869 315 H945 V350 H869"/>
+  <text class="label" x="1035" y="327">5. Validasi input</text>
+
+  <line class="message" x1="869" y1="387" x2="1231" y2="387"/>
+  <text class="label" x="1050" y="376">6. Cari akun berdasarkan email</text>
+
+  <line class="return" x1="1231" y1="433" x2="869" y2="433"/>
+  <text class="label" x="1050" y="422">7. Data akun / tidak ditemukan</text>
+
+  <path class="message" d="M869 470 H965 V505 H869"/>
+  <text class="label" x="1070" y="486">8. Verifikasi hash password</text>
+
+</svg>

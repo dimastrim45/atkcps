@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="661" height="911" viewBox="0 0 661 911">
+  <defs>
+    <marker id="arrow-left" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M8 0 L0 4 L8 8 Z" fill="#111111"/>
+    </marker>
+  </defs>
+  <path
+    d="M610 630 H630 V792 H440"
+    fill="none"
+    stroke="#111111"
+    stroke-width="1.6"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+    marker-end="url(#arrow-left)"
+  />
+</svg>
