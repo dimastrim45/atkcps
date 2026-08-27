@@ -1,0 +1,136 @@
+{
+  "input": "/Users/itcps/Documents/Skripsi/Skripsi/File Skripsi/Jurnal Integer/Format Penulisan Integer Journal.docx",
+  "fonts_by_char_count": {
+    "Times New Roman": 2433,
+    "Courier New": 105
+  },
+  "direct_run_formatting_runs": 87,
+  "direct_paragraph_formatting_paragraphs": 63,
+  "heading_like_paragraphs_not_heading_style": [
+    {
+      "para_index": 2,
+      "text": "Judul Maksimal Lima Belas Kata, Ukuran 14pt",
+      "style": "Normal"
+    },
+    {
+      "para_index": 4,
+      "text": "Penulis Pertama1, Penulis Kedua2",
+      "style": "Normal"
+    },
+    {
+      "para_index": 16,
+      "text": "1.1. Metode",
+      "style": "Normal"
+    },
+    {
+      "para_index": 30,
+      "text": "Gambar 1. Alasan menggunakan smart mobile phone ",
+      "style": "Normal"
+    },
+    {
+      "para_index": 31,
+      "text": "(judul gambar di bagian bawah, Rata Tengah, ukuran 10 pt, Bold)",
+      "style": "Normal"
+    },
+    {
+      "para_index": 34,
+      "text": "Kode 1. Penghitungan jumlah peminat (ukuran 10pt)",
+      "style": "Normal"
+    },
+    {
+      "para_index": 38,
+      "text": "\t\t\t\t\t(1)",
+      "style": "Normal"
+    },
+    {
+      "para_index": 40,
+      "text": "2. Tinjauan Pustaka",
+      "style": "Normal"
+    },
+    {
+      "para_index": 42,
+      "text": "3. Metode Penelitian",
+      "style": "Normal"
+    },
+    {
+      "para_index": 44,
+      "text": "dst",
+      "style": "Normal"
+    },
+    {
+      "para_index": 46,
+      "text": "Referensi ",
+      "style": "Normal"
+    },
+    {
+      "para_index": 55,
+      "text": "Tahun",
+      "style": "Normal"
+    },
+    {
+      "para_index": 56,
+      "text": "Jumlah",
+      "style": "Normal"
+    }
+  ],
+  "examples": {
+    "direct_paragraph_formatting": [
+      {
+        "para_index": 1,
+        "text": "",
+        "style": "Normal"
+      },
+      {
+        "para_index": 2,
+        "text": "Judul Maksimal Lima Belas Kata, Ukuran 14pt",
+        "style": "Normal"
+      },
+      {
+        "para_index": 3,
+        "text": "",
+        "style": "Title"
+      },
+      {
+        "para_index": 4,
+        "text": "Penulis Pertama1, Penulis Kedua2",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "text": "1Jurusan ..., Fakultas ...., Universitas .... ",
+        "style": "Normal"
+      }
+    ],
+    "direct_run_formatting": [
+      {
+        "para_index": 2,
+        "run_text": "Judul Maksimal Lima Belas Kata, Ukuran 14pt",
+        "style": "Normal"
+      },
+      {
+        "para_index": 4,
+        "run_text": "Penulis Pertama",
+        "style": "Normal"
+      },
+      {
+        "para_index": 4,
+        "run_text": "1",
+        "style": "Normal"
+      },
+      {
+        "para_index": 4,
+        "run_text": ", Penulis Kedua",
+        "style": "Normal"
+      },
+      {
+        "para_index": 4,
+        "run_text": "2",
+        "style": "Normal"
+      }
+    ]
+  },
+  "notes": [
+    "Direct formatting is not always wrong, but it often causes inconsistent output when templates change.",
+    "Heading-like paragraphs not using Heading styles can break TOC and accessibility."
+  ]
+}

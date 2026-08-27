@@ -1,0 +1,11 @@
+[style_lint] direct run-formatting runs: 40
+[style_lint] direct paragraph-formatting paragraphs: 47
+[style_lint] top fonts by char count: Times New Roman(1059)
+[style_lint] heading-like paragraphs not using Heading styles (first 10):
+  - #1: style='Normal' text='DAFTAR RIWAYAT HIDUP'
+  - #30: style='Normal' text='S1 Teknik Informatika'
+  - #33: style='Normal' text='Teknik Komputer dan Jaringan'
+  - #36: style='Normal' text='IT Specialist'
+  - #39: style='Normal' text='IT Specialist'
+  - #42: style='Normal' text='Information Technology Intern'
+  - #45: style='Normal' text='IT Staff Assistant (Intern)'

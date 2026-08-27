@@ -1,0 +1,8 @@
+IMAGE KINDS
+- inline: 4
+
+ROWS (part | kind | size | target)
+- word/document.xml | inline | 4.25 x 2.39 | media/image3.png
+- word/document.xml | inline | 5.59 x 4.55 | media/image4.png
+- word/document.xml | inline | 5.91 x 3.32 | media/image5.png
+- word/document.xml | inline | 5.59 x 2.50 | media/image6.png

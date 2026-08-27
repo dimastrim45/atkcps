@@ -1,0 +1,5 @@
+IMAGE KINDS
+- inline: 1
+
+ROWS (part | kind | size | target)
+- word/document.xml | inline | 1.50 x 1.99 | media/image1.png

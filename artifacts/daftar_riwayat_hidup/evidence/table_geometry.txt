@@ -1,0 +1,21 @@
+table 1: tblW=dxa:7937 tblInd=dxa:0 grid_sum=7937 grid=[2381, 1814, 3742]
+  ISSUE: start cell margins are inconsistent within the table
+  row 1: tcW=[2381, 1814, 3742] sum=7937
+  row 2: tcW=[2381, 1814, 3742] sum=7937
+  row 3: tcW=[2381, 1814, 3742] sum=7937
+  row 4: tcW=[2381, 1814, 3742] sum=7937
+  row 5: tcW=[2381, 1814, 3742] sum=7937
+  row 6: tcW=[2381, 1814, 3742] sum=7937
+  row 7: tcW=[2381, 1814, 3742] sum=7937
+  row 8: tcW=[2381, 1814, 3742] sum=7937
+table 2: tblW=dxa:7938 tblInd=dxa:0 grid_sum=7938 grid=[2835, 3402, 1701]
+  ISSUE: table indent should match start cell margin (70 DXA) so the visible border aligns with body text
+  row 1: tcW=[2835, 3402, 1701] sum=7938
+  row 2: tcW=[2835, 3402, 1701] sum=7938
+table 3: tblW=dxa:7937 tblInd=dxa:0 grid_sum=7937 grid=[2154, 4082, 1701]
+  ISSUE: table indent should match start cell margin (70 DXA) so the visible border aligns with body text
+  row 1: tcW=[2154, 4082, 1701] sum=7937
+  row 2: tcW=[2154, 4082, 1701] sum=7937
+  row 3: tcW=[2154, 4082, 1701] sum=7937
+  row 4: tcW=[2154, 4082, 1701] sum=7937
+ISSUES: 3

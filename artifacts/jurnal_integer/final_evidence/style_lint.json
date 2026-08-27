@@ -1,0 +1,170 @@
+{
+  "input": "/Users/itcps/Documents/Skripsi/Skripsi/File Skripsi/Jurnal Integer/JURNAL INTEGER DIMAS TRI MARTONO.docx",
+  "fonts_by_char_count": {
+    "Times New Roman": 25995
+  },
+  "direct_run_formatting_runs": 221,
+  "direct_paragraph_formatting_paragraphs": 147,
+  "heading_like_paragraphs_not_heading_style": [
+    {
+      "para_index": 1,
+      "text": "APLIKASI MONITORING STOK ALAT TULIS KANTOR BERBASIS WEB DENGAN MODEL PROTOTYPE",
+      "style": "Journal Title"
+    },
+    {
+      "para_index": 2,
+      "text": "Dimas Tri Martono1, Rahmi Rizkiana Putri1",
+      "style": "Journal Author"
+    },
+    {
+      "para_index": 11,
+      "text": "1. PENDAHULUAN",
+      "style": "Journal Heading 1"
+    },
+    {
+      "para_index": 17,
+      "text": "2. TINJAUAN PUSTAKA",
+      "style": "Journal Heading 1"
+    },
+    {
+      "para_index": 18,
+      "text": "2.1 Monitoring Persediaan",
+      "style": "Journal Heading 2"
+    },
+    {
+      "para_index": 21,
+      "text": "2.2 Aplikasi Web dan Laravel",
+      "style": "Journal Heading 2"
+    },
+    {
+      "para_index": 24,
+      "text": "2.3 Model Prototype dan Evaluasi Kualitas",
+      "style": "Journal Heading 2"
+    },
+    {
+      "para_index": 28,
+      "text": "3. METODE PENELITIAN",
+      "style": "Journal Heading 1"
+    },
+    {
+      "para_index": 29,
+      "text": "3.1 Pengumpulan Kebutuhan",
+      "style": "Journal Heading 2"
+    },
+    {
+      "para_index": 32,
+      "text": "3.2 Tahapan Pengembangan Prototype",
+      "style": "Journal Heading 2"
+    },
+    {
+      "para_index": 35,
+      "text": "Gambar 1. Tahapan pengembangan dengan model prototype",
+      "style": "Journal Caption"
+    },
+    {
+      "para_index": 37,
+      "text": "3.3 Perancangan Aktor dan Alur Sistem",
+      "style": "Journal Heading 2"
+    },
+    {
+      "para_index": 40,
+      "text": "Gambar 2. Use case aplikasi monitoring stok ATK",
+      "style": "Journal Caption"
+    },
+    {
+      "para_index": 41,
+      "text": "Tabel 1. Peran dan batas akses pengguna",
+      "style": "Journal Caption"
+    },
+    {
+      "para_index": 43,
+      "text": "3.4 Teknik Pengujian",
+      "style": "Journal Heading 2"
+    },
+    {
+      "para_index": 46,
+      "text": "4. HASIL DAN PEMBAHASAN",
+      "style": "Journal Heading 1"
+    },
+    {
+      "para_index": 47,
+      "text": "4.1 Implementasi Sistem",
+      "style": "Journal Heading 2"
+    },
+    {
+      "para_index": 49,
+      "text": "Tabel 2. Modul yang diimplementasikan",
+      "style": "Journal Caption"
+    },
+    {
+      "para_index": 52,
+      "text": "4.2 Visibilitas Stok dan Permintaan",
+      "style": "Journal Heading 2"
+    },
+    {
+      "para_index": 55,
+      "text": "Gambar 3. Tampilan jumlah stok sebelum pengguna mengajukan permintaan",
+      "style": "Journal Caption"
+    }
+  ],
+  "examples": {
+    "direct_run_formatting": [
+      {
+        "para_index": 1,
+        "run_text": "APLIKASI MONITORING STOK ALAT TULIS KANTOR BERBASIS WEB DENGAN MODEL PROTOTYPE",
+        "style": "Journal Title"
+      },
+      {
+        "para_index": 2,
+        "run_text": "Dimas Tri Martono",
+        "style": "Journal Author"
+      },
+      {
+        "para_index": 2,
+        "run_text": "1",
+        "style": "Journal Author"
+      },
+      {
+        "para_index": 2,
+        "run_text": ", Rahmi Rizkiana Putri",
+        "style": "Journal Author"
+      },
+      {
+        "para_index": 2,
+        "run_text": "1",
+        "style": "Journal Author"
+      }
+    ],
+    "direct_paragraph_formatting": [
+      {
+        "para_index": 6,
+        "text": "Email: dimastm45@gmail.com",
+        "style": "Journal Affiliation"
+      },
+      {
+        "para_index": 8,
+        "text": "Keywords: stock monitoring, office stationery, prototype model, Laravel, usability",
+        "style": "Abstract EN"
+      },
+      {
+        "para_index": 10,
+        "text": "Kata kunci: monitoring stok, alat tulis kantor, model prototype, Laravel, usabilitas",
+        "style": "Abstract ID"
+      },
+      {
+        "para_index": 34,
+        "text": "",
+        "style": "Normal"
+      },
+      {
+        "para_index": 39,
+        "text": "",
+        "style": "Normal"
+      }
+    ]
+  },
+  "notes": [
+    "Direct formatting is not always wrong, but it often causes inconsistent output when templates change.",
+    "Heading-like paragraphs not using Heading styles can break TOC and accessibility."
+  ]
+}

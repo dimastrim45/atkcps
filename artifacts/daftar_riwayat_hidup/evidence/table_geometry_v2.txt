@@ -1,0 +1,18 @@
+table 1: tblW=dxa:7866 tblInd=dxa:70 grid_sum=7866 grid=[2324, 1814, 3728]
+  row 1: tcW=[2324, 1814, 3728] sum=7866
+  row 2: tcW=[2324, 1814, 3728] sum=7866
+  row 3: tcW=[2324, 1814, 3728] sum=7866
+  row 4: tcW=[2324, 1814, 3728] sum=7866
+  row 5: tcW=[2324, 1814, 3728] sum=7866
+  row 6: tcW=[2324, 1814, 3728] sum=7866
+  row 7: tcW=[2324, 1814, 3728] sum=7866
+  row 8: tcW=[2324, 1814, 3728] sum=7866
+table 2: tblW=dxa:7867 tblInd=dxa:70 grid_sum=7867 grid=[2778, 3402, 1687]
+  row 1: tcW=[2778, 3402, 1687] sum=7867
+  row 2: tcW=[2778, 3402, 1687] sum=7867
+table 3: tblW=dxa:7867 tblInd=dxa:70 grid_sum=7867 grid=[2126, 4054, 1687]
+  row 1: tcW=[2126, 4054, 1687] sum=7867
+  row 2: tcW=[2126, 4054, 1687] sum=7867
+  row 3: tcW=[2126, 4054, 1687] sum=7867
+  row 4: tcW=[2126, 4054, 1687] sum=7867
+OK: all tables have matching tblW, tblInd, tblGrid, and tcW

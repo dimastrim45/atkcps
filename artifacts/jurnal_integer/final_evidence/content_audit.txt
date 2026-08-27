@@ -1,0 +1,26 @@
+title_words 11 APLIKASI MONITORING STOK ALAT TULIS KANTOR BERBASIS WEB DENGAN MODEL PROTOTYPE
+english_abstract_words 176
+indonesian_abstract_words 175
+Keywords: 5 Keywords: stock monitoring, office stationery, prototype model, Laravel, usability
+Kata kunci: 5 Kata kunci: monitoring stok, alat tulis kantor, model prototype, Laravel, usabilitas
+citation_1_count 2
+citation_2_count 2
+citation_3_count 2
+citation_4_count 2
+citation_5_count 2
+citation_6_count 2
+citation_7_count 2
+citation_8_count 2
+citation_9_count 2
+citation_10_count 2
+tables 5 inline_shapes 4 sections 1
+table 1 rows 5 cols 3 repeat_header True borders {'left': 'nil', 'insideV': 'nil', 'right': 'nil', 'top': 'single', 'insideH': 'single', 'bottom': 'single'}
+table 2 rows 10 cols 3 repeat_header True borders {'left': 'nil', 'insideV': 'nil', 'right': 'nil', 'top': 'single', 'insideH': 'single', 'bottom': 'single'}
+table 3 rows 7 cols 4 repeat_header True borders {'left': 'nil', 'insideV': 'nil', 'right': 'nil', 'top': 'single', 'insideH': 'single', 'bottom': 'single'}
+table 4 rows 10 cols 4 repeat_header True borders {'left': 'nil', 'insideV': 'nil', 'right': 'nil', 'top': 'single', 'insideH': 'single', 'bottom': 'single'}
+table 5 rows 4 cols 4 repeat_header True borders {'left': 'nil', 'insideV': 'nil', 'right': 'nil', 'top': 'single', 'insideH': 'single', 'bottom': 'single'}
+placeholder Lorem False
+placeholder Penulis Pertama False
+placeholder Nama_belakang False
+placeholder ISSN: False
+placeholder judul gambar di bagian bawah False

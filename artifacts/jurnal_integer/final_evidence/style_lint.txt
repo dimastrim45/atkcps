@@ -1,0 +1,14 @@
+[style_lint] direct run-formatting runs: 221
+[style_lint] direct paragraph-formatting paragraphs: 147
+[style_lint] top fonts by char count: Times New Roman(25995)
+[style_lint] heading-like paragraphs not using Heading styles (first 10):
+  - #1: style='Journal Title' text='APLIKASI MONITORING STOK ALAT TULIS KANTOR BERBASIS WEB DENGAN MODEL PROTOTYPE'
+  - #2: style='Journal Author' text='Dimas Tri Martono1, Rahmi Rizkiana Putri1'
+  - #11: style='Journal Heading 1' text='1. PENDAHULUAN'
+  - #17: style='Journal Heading 1' text='2. TINJAUAN PUSTAKA'
+  - #18: style='Journal Heading 2' text='2.1 Monitoring Persediaan'
+  - #21: style='Journal Heading 2' text='2.2 Aplikasi Web dan Laravel'
+  - #24: style='Journal Heading 2' text='2.3 Model Prototype dan Evaluasi Kualitas'
+  - #28: style='Journal Heading 1' text='3. METODE PENELITIAN'
+  - #29: style='Journal Heading 2' text='3.1 Pengumpulan Kebutuhan'
+  - #32: style='Journal Heading 2' text='3.2 Tahapan Pengembangan Prototype'

@@ -1,0 +1,233 @@
+--- a
++++ b
+@@ -1,75 +1,164 @@
+-Template dan Gaya Selingkung Artikel Jurnal KERNEL- Font 13
+-Penulis Pertama1*, Penulis Kedua2, dan Penulis Ketiga3 – font11
+-Instansi Penulis1, Instansi Penulis2, Instansi Penulis3 – font11 
+-*Penulis Korespondensi : email_penulis_korespondensi 
++APLIKASI MONITORING STOK ALAT TULIS KANTOR BERBASIS WEB MENGGUNAKAN MODEL PROTOTYPE
++Dimas Tri Martono1*, dan Rahmi Rizkiana Putri1
++1Program Studi Teknik Informatika, Fakultas Teknik Elektro dan Teknologi Informasi, Institut Teknologi Adhi Tama Surabaya
++*Penulis Korespondensi: dimastm45@gmail.com
+ ABSTRACT
+-Pada bagian awal terdapat dua abstrak yaitu bahasa Inggris dan Indonesia. Abstrak berisikan seluruh rangkuman yang mampu merepresentasikan esensial penelitian yang telah dilakukan dan memiliki kesesuaian dengan isi artikel dari bagian pendahuluan hingga kesimpulan. Tata tulis abstrak terdiri dari kata tidak lebih dari 200 kata, satu paragraf, font Times New Roman 10pt, spasi 1 dan untuk ABSTRACT (berbahasa Inggris) ditulis dengan huruf italic. Pada abstrak, tidak izinkan memasukkan persamaan matematis, tabel, gambar, dan indeks daftar pustaka. Kata kunci maksimum 5 kata, dengan susunan kata berdasarkan alfabetis (A-Z). – font 9 pt
++Office stationery inventory at PT Catur Pilar Sejahtera was previously managed manually, causing delayed recording, stock discrepancies, and difficulty tracing requests and distribution. This study designs and implements a web-based stock monitoring application that digitizes goods receipts, requests, issues, stock variances, reporting, and user management. The system was developed using the prototype model through requirements collection, rapid design, prototype construction, user evaluation, refinement, implementation, testing, and maintenance. The application uses PHP 8.1, Laravel 10, Blade, Bootstrap, and MySQL. Employees can view the recorded available quantity before submitting a request, while the HR Admin can immediately view the requester, item, and requested quantity after the transaction is stored. Black-box testing of 23 core scenarios showed that all expected functions operated correctly. Eight respondents produced an average System Usability Scale score of 87.5. ISO/IEC 9126-3 evaluation yielded 91% for functionality, 90% for usability, and 90.5% for efficiency. The results indicate that the application improves traceability, accuracy, and efficiency of stationery-stock and request recording.
+ Article History
+ ABSTRAK
+-Received: 
+-Revised:  
+-Accepted:  - font 9
+-Dokumen ini menyajikan pengembangan Sistem Informasi Peminjaman Buku  pada Perpustakaan Universitas Citra Bangsa, yang dirancang untuk meningkatkan  efisiensi  pengelolaan peminjaman  dan  pengembalian  buku.  Sistem  ini  mencakup  pengelolaan  data anggota,  buku,  serta transaksi  peminjaman  dan  pengembalian,  dengan  fokus  pada  dokumentasi  kode  yang  baik  dan standar  coding  dalam  framework  Laravel.  Penambahan  fitur  baru  dilakukan  setelah  analisis  dan pengujian   untuk   memastikan   kompatibilitas. DFD Level 0 dan Level  1  digunakan untuk menggambarkan  interaksi sistem dengan entitas eksternal dan proses manajemen data secara rinci. Kebutuhan non-fungsional, termasuk waktu  respons  dan  pengurangan  kesalahan,  diidentifikasi untuk meningkatkan performansi  sistem. Dengan penerapan sistem informasi ini, diharapkandapat mempermudah akses data dan meningkatkan manajemen inventaris buku di perpustakaan
++Received:Revised:Accepted:
++Pengelolaan persediaan alat tulis kantor (ATK) pada PT Catur Pilar Sejahtera sebelumnya masih dilakukan secara manual sehingga berisiko menimbulkan keterlambatan pencatatan, ketidaksesuaian stok, dan kesulitan menelusuri permintaan serta distribusi barang. Penelitian ini merancang dan membangun aplikasi monitoring stok ATK berbasis web yang mendigitalisasi proses barang masuk, permintaan, pengeluaran, selisih stok, pelaporan, dan pengelolaan pengguna. Sistem dikembangkan menggunakan model prototype melalui pengumpulan kebutuhan, perancangan cepat, pembuatan prototype, evaluasi pengguna, penyempurnaan, implementasi, pengujian, dan pemeliharaan. Aplikasi menggunakan PHP 8.1, Laravel 10, Blade, Bootstrap, dan MySQL. Karyawan dapat melihat jumlah stok yang tercatat sebelum mengajukan permintaan, sedangkan HR Admin dapat segera mengetahui identitas pemohon, jenis barang, dan jumlah yang diminta setelah transaksi tersimpan. Pengujian black box terhadap 23 skenario menunjukkan seluruh fungsi berjalan sesuai harapan. Delapan responden menghasilkan nilai rata-rata System Usability Scale sebesar 87,5. Evaluasi ISO/IEC 9126-3 memperoleh functionality 91%, usability 90%, dan efficiency 90,5%. Hasil penelitian menunjukkan aplikasi meningkatkan ketertelusuran, akurasi, dan efisiensi pencatatan stok serta permintaan ATK.
+ Keywords
+-Klastersasi
+-Prediksi
+-K-Harmonic Means
+- 
+-PENDAHULUAN – font 11
+-Artikel yang dikirim ke redaksi Jurnal KERNEL harus memiliki pola tata tulis sesuai dengan template atau panduan. Proses penerbitan artikel Jurnal KERNEL memiliki alur penyuntingan diawali oleh pengiriman artikel pada sistem OJS-PKP Jurnal KERNEL, kemudian dilanjutkan pada telaah artikel oleh tim Editor. Parameter pengecekan adalah kesesuaian layout, plagiat dan pengecekan bahwa artikel tidak dalam proses penerbitan publikasi lain. Pihak editor akan mengonfirmasikan penulis, jika ditemukan masalah pada artikel. Artikel yang sesuai dengan kriteria akan diteruskan pada tim reviewer. Proses peer-review dilaksanakan dengan alur, artikel dikirim pada blind peer-review (data diri anonim dari pereviu). Hal tersebut dilaksanakan untuk proses akuntabilitas yang tidak merujuk pada subjektif penulis. Artikel yang telah dikirim ke redaksi harus mengikuti segala panduan yang telah ditentukan, untuk mendukung kelancaran dalam pelaksanaan Jurnal KERNEL. Artikel yang terpublikasikan dalam Jurnal KERNEL bersifat open access (terbuka), yang artinya pihak ketiga bisa membaca, mengunduh, dan mendistribusikan secara gratis. Konten dalam Jurnal KERNEL dilindungi lisensi Creative Commons (CC-BY-SA), lisensi tersebut memperbolehkan untuk Berbagi — menyalin dan menyebarluaskan kembali materi ini dalam bentuk atau format apa pun; Adaptasi — menggubah, mengubah, dan membuat turunan dari materi ini, berdasarkan ketentuan berikut : Atribusi — Anda harus mencantumkan nama yang sesuai, mencantumkan tautan terhadap lisensi, dan menyatakan bahwa telah ada perubahan yang dilakukan. Anda dapat melakukan hal ini dengan cara yang sesuai, namun tidak mengisyaratkan bahwa pemberi lisensi mendukung Anda atau penggunaan Anda. Berbagi Serupa — Apabila Anda menggubah, mengubah, atau membuat turunan dari materi ini, Anda harus menyebarluaskan kontribusi Anda di bawah lisensi yang sama dengan materi asli. Lisensi tersebut merujuk pada aturan creativecommons.org yang dapat diakses pada tautan https://creativecommons.org/licenses/ by-sa/4.0/ memungkinkan orang lain mendistribusikan dan menyalin artikel, membuat ekstrak, abstrak, dan versi revisi lainnya, adaptasi atau karya turunan dari atau dari sebuah artikel (seperti terjemahan), termasuk dalam karya kolektif (seperti antologi), teks atau data informasi Artikel itu, bahkan untuk tujuan komersial, selama mereka mengkredit penulisnya, tidak mewakili penulis sebagai pendukung dari artikel yang mereka adaptasi (artikel rujukan), dan tidak memodifikasi artikel sedemikian rupa sehingga merusak kehormatan atau reputasi penulis.
+-Artikel Jurnal KERNEL memiliki sistematika yang terdiri dari Pendahuluan, Metode, Hasil dan Pembahasan, Kesimpulan, Ucapan Terima Kasih, serta Daftar Pustaka. Pada bagian awal, sub-bagian Pendahuluan berisikan latar belakang penelitian dengan merujuk pada jurnal, prosiding, buku atau sumber pustaka tervalidasi. Sumber pustaka sebagai pendukung latar belakang ditunjukkan dengan pemberian indeks sitasi. Jumlah indeks sitasi yang dituliskan seluruh artikel harus sesuai dan ada di rujukan daftar pustaka. untuk mempermudah proses penulisan sitasi daftar pustaka dapat menggunakan  bantuan perangkat lunak ZOTERO [1], MENDELEY Reference Manager, dan endnote (license) [2]–[4]. Pada pendahuluan harus memuat tujuan, masalah dan relevansi dari penelitian. Ketiga point tersebut ditulis dalam bentuk untaian kalimat dalam paragraf. Pada artikel Jurnal KERNEL tidak menggunakan format penulisan indeks sub-bab misal (1.2 Tujuan). Jurnal KERNEL bersifat Open Access, sehingga pihak penulis dan pembaca tidak dikenakan biaya dalam proses pengiriman artikel hingga penerbitan secara online. 
++LaravelOffice stationeryPrototype modelStock monitoringUsability
++PENDAHULUAN
++Persediaan alat tulis kantor mendukung kegiatan administrasi, dokumentasi, dan operasional harian perusahaan. Pencatatan barang masuk, permintaan, dan pengeluaran yang dilakukan pada media terpisah dapat menyebabkan keterlambatan pembaruan stok dan menyulitkan penelusuran riwayat transaksi. Penelitian mengenai sistem persediaan berbasis web menunjukkan bahwa integrasi transaksi dalam satu basis data membantu petugas memantau ketersediaan dan menyusun laporan secara lebih terstruktur [1], [2].
++PT Catur Pilar Sejahtera sebelumnya mencatat persediaan ATK secara manual. Kondisi tersebut menimbulkan keterlambatan rekapitulasi, perbedaan antara catatan dan transaksi aktual, serta kesulitan mengetahui pihak yang meminta dan menerima barang. Informasi persediaan seharusnya tidak hanya menunjukkan saldo akhir, tetapi juga sumber perubahan, waktu transaksi, pemohon, petugas, dan dokumen pendukung. Pengendalian persediaan dan peramalan kebutuhan dapat membantu keputusan pengadaan [5], [6], sedangkan penelitian ini memusatkan perhatian pada digitalisasi transaksi aktual sebagai fondasi data yang konsisten.
++Aplikasi web dipilih agar fungsi dapat digunakan melalui peramban pada jaringan perusahaan tanpa pemasangan aplikasi khusus. Laravel menyediakan pengelolaan rute, autentikasi, validasi, serta pola model-view-controller yang mendukung pemisahan logika transaksi dan antarmuka [3], [4]. Perancangan antarmuka juga memperhatikan konsistensi formulir, navigasi, dan umpan balik proses sebagaimana dibutuhkan pada pengembangan aplikasi web [7].
++Model prototype digunakan agar rancangan formulir, peran pengguna, dan urutan persetujuan dapat dievaluasi sejak awal sebelum seluruh fungsi diselesaikan. Pendekatan iteratif tersebut memungkinkan kebutuhan pengguna dikoreksi melalui prototype yang diperlihatkan dan diperbaiki berulang [8]. Penelitian ini bertujuan membangun aplikasi monitoring stok ATK berbasis web, menerapkan model prototype, serta menguji kualitas fungsi dan kemudahan penggunaan sistem.
++Istilah real time pada penelitian ini dibatasi pada keterlihatan data transaksi yang telah tersimpan di basis data. Karyawan dapat melihat jumlah stok tercatat sebelum menentukan kuantitas permintaan. Setelah permintaan dikirim, HR Admin dapat langsung melihat identitas pemohon, jenis barang, dan jumlah yang diminta tanpa menunggu rekapitulasi manual. Real time tidak berarti aplikasi membaca stok fisik menggunakan sensor atau memberikan kewenangan perubahan stok kepada karyawan biasa.
+ METODE
+-Bagian metode berisikan uraian terkait alur penelitian yang telah dilakukan oleh author. Metode dapat memuat diagram alur, gambar, tabel dan persamaan matematis. Perancangan diagram alur pihak redaksi TIDAK menyarankan author menggunakan Insert | SHAPE pada Microsoft Office Word. Mohon kepada author untuk menggunakan perangkat lunak standar drawing diagram alir seperti Ms. Visio (buy), Dia Diagram Editor (free sumber http://dia-installer.de/), ClickCharts Diagram Flowchart Software (free), atau perangkat lunak CAD yang sejenis. Pembuatan diagram alir yang benar ditunjukkan seperti pada Gambar 1, yaitu diagram alir sederhana menggunakan Dia Diagram Editor.
+-Gambar 1. Contoh penggunaan software Dia Diagram Editor untuk pembuatan flowchart.
+-Diagram alur pada artikel merupakan kluster gambar, sehingga kemunculan seluruh bagan terkait diagram alur, harus diurutkan berdasarkan kemunculan indeks gambar. Penyajian gambar yang dimuat dalam artikel harus menggunakan format WRAPING TEXT. Jika susunan gambar lebih dari satu bisa menggunakan bantuan tabel dengan format no-border. Contoh penyajian gambar lebih dari satu ditunjukkan seperti Gambar 2.a–c dengan pengaturan margin menggunakan tabel.
+-(a)
+-(b)
+-(c)
+-Gambar 2. (a) Deskripsi gambar, (b) deskripsi gambar, (c) deskripsi gambar.
+-Sumber: dokumen pribadi redaksi – Font 10pt
+-Imbauan kepada author untuk bisa memodifikasi bentuk, kontras, simbol atau pola citra dalam mempertimbangkan informasi data gambar. Luaran Jurnal KERNEL utamanya berbentuk naskah digital (publikasi web). Perancangan gambar plot data dapat dilakukan dengan perangkat lunak standar plotting, misal OriginLab (buy), Techplot (buy), Sigmaplot (buy), Scidavis (free), atau Magigplot (free). Gambar 3 merupakan hasil grafik plot data yang digambar menggunakan perangkat lunak Scidavis. Redaksi tidak menyarankan menggunakan plot perangkat pendukung grafik berbasis Ms. Excel karena memiliki resolusi kecil dan pola vektor citra rendah. Judul grafik diletakkan pada bagian bawah seperti pada penamaan gambar.
+-Gambar 3. Korelasi data absis X terhadap ordinat Y pada variasi elektroda M dan N.
+-Plagiasi
+-Plagiasi atau plagiarisme menurut Peraturan Menteri Pendidikan Nasional RI-Nomor 17 Tahun 2010 tentang Pencegahan dan Penanggulangan Plagiat di Perguruan Tinggi adalah perbuatan sengaja atau tidak sengaja dalam memperoleh atau mencoba memperoleh kredit atau nilai untuk suatu karya ilmiah, dengan mengutip sebagian atau seluruh karya dan/atau karya ilmiah pihak lain yang diakui sebagai karya ilmiahnya, tanpa menyatakan sumber secara tepat dan memadai [5]. Permasalahan terkait “Originalitas” karya – terutama data teks- sangat riskan akan terjadinya copy-paste dalam sistem penulisan digital, sehingga perlu tindakan preventif dari penulis untuk mewaspadai tindakan plagiat [6]. Metode dasar sebagai tindakan preventif menghadapi plagiasi adalah dengan mencantumkan sumber referensi dan memparafrase kalimat yang akan dikutip. Pihak redaksi akan melakukan analisis persentase unsur plagiasi dari artikel yang masuk dalam Jurnal KERNEL. Artikel yang masuk dalam redaksi harus bersifat original dari hasil penelitian penulis dan memiliki besar plagiasi kurang dari sama dengan 30%.
+-Penyajian Data dan Layout
+-Artikel merupakan sumber teks terstruktur yang nantinya dibaca dan sebagai sumber referensi oleh subjek peneliti lainnya. Penyajian data dan estetika layout dalam bentuk tabel, gambar, diagram alir dan elemen artikel lain harus representatif, sehingga memudahkan dalam proses editing dan penerbitan. Layout artikel yang terdapat dalam file template ini, bisa langsung digunakan oleh penulis (author) dalam artikel Jurnal KERNEL. Ukuran kertas adalah A4, dengan batas pinggir (atas: 3cm | bawah: 2.5cm | kiri: 3cm | kanan:2.5cm), spasi 1, dan satu kolom [7]. Setting kertas mirror margin karena nantinya akan dicetak halaman bolak-balik. Jumlah naskah 6-8 halaman (maksimum 8 halaman), Menggunakan font times new roman, file dikirim dalam bentuk ekstensi *doc atau *docx – pihak redaksi tidak menerima file LateX, atau *pdf, dan seluruh gambar diformat dalam bentuk GREYSCALE – karena mempertimbangkan pencetakan buku hitam putih. Referensi menggunakan standart citation style IEEE [3].
++Pengumpulan Kebutuhan
++Kebutuhan sistem diperoleh melalui observasi proses pengelolaan ATK, wawancara dengan pihak terkait, dan penelaahan dokumen pencatatan. Observasi diarahkan pada penerimaan barang, pengajuan permintaan, persetujuan, distribusi, pencatatan selisih, dan pembuatan laporan. Hasilnya diterjemahkan menjadi kebutuhan fungsional dan batas akses untuk Administrator, Manager, HR Admin, dan Staff. Data uji disiapkan pada master item, item group, plant, pengguna, dan transaksi, termasuk kondisi kesalahan seperti kredensial tidak sesuai, kolom wajib kosong, kuantitas tidak valid, dan data duplikat.
++Tahapan Pengembangan Prototype
++Tahap komunikasi menghasilkan daftar masalah, kebutuhan data, dan aktor sistem. Perancangan cepat membentuk navigasi, formulir, model data, use case, activity diagram, sequence diagram, dan class diagram. Prototype awal kemudian dievaluasi oleh calon pengguna untuk menilai kejelasan istilah, urutan input, kelengkapan kolom, dan kecocokan keluaran. Setelah disetujui, pengembangan dilakukan per modul, diuji pada skenario normal dan kesalahan, lalu diperbaiki sebelum pemeliharaan.
++Gambar 1. Tahapan pengembangan sistem menggunakan model prototype.
++Perancangan Aktor dan Alur Sistem
++Pembagian fungsi didasarkan pada tanggung jawab operasional. Administrator mengelola konfigurasi dan data dasar; Manager memantau transaksi serta memberikan persetujuan; HR Admin menjalankan proses inventori dan laporan; sedangkan Staff melihat stok, mengajukan permintaan, serta memantau transaksi miliknya. Pembatasan ini mencegah perubahan saldo dilakukan oleh pihak yang hanya berkepentingan melihat atau meminta barang.
++Gambar 2. Use case aplikasi monitoring stok ATK.
++Tabel 1. Peran dan batas akses pengguna
++Aktor
++Fungsi utama
++Batas akses
++Administrator
++Mengelola pengguna, plant, item, transaksi, dan laporan.
++Akses konfigurasi dan operasional penuh.
++Manager
++Memantau dashboard, transaksi, persetujuan selisih, dan laporan.
++Berfokus pada pemantauan dan keputusan manajerial.
++HR Admin
++Mengelola item, barang masuk, pengeluaran, batch, selisih, dan laporan.
++Administrasi inventori tanpa mengubah konfigurasi akun utama.
++Staff
++Melihat stok, mengajukan permintaan, melihat pengeluaran, dan memberi feedback.
++Tidak dapat mengubah saldo inventori secara langsung.
++Teknik Pengujian
++Pengujian black box dilakukan dengan memberikan input dan membandingkan keluaran aktual terhadap hasil yang diharapkan tanpa menilai struktur kode internal. Evaluasi System Usability Scale (SUS) melibatkan delapan responden yang menggunakan fungsi sesuai peran, kemudian menjawab sepuluh pernyataan. Kontribusi pernyataan ganjil diperoleh dari jawaban dikurangi satu, sedangkan kontribusi pernyataan genap diperoleh dari lima dikurangi jawaban; jumlah kontribusi dikalikan 2,5 sehingga menghasilkan rentang 0-100 [9]. Evaluasi ISO/IEC 9126-3 menggunakan karakteristik functionality, usability, dan efficiency [10].
+ HASIL DAN PEMBAHASAN
+-Pembahasan Data I
+-Penulisan pembahasan dapat tersusun dari sub-pembahasan seperti pada template berikut. Data penunjang pembahasan dapat berupa untaian grafik dan tabel. Perancangan tabel pada naskah memiliki format seperti pada Tabel 1, yaitu bentuk layout tabel. Tabel harus bersifat representatif dan mudah dipahami oleh pembaca. Perlu mempertimbangkan aspek data numerik, variabel dan satuan untuk menjaga keabsahan (validitas) data. Pihak author harus mempertimbangkan tabel dengan data numerik yang banyak hingga tabel tersebut harus pindah di halaman lain agar esensial informasi tetap terjaga. Jika tabel yang dituliskan merujuk pada sumber referensi tertentu, dapat diberikan note di bagian bawah dengan huruf times new roman 10 pt ; italic.
+-Tabel 1. Data layout artikel JURNAL KERNEL
+-Data ke-
+-Variabel A
+-(kualitatif)
+-Variabel B
+-(meter)
+-Hasil (satuan)
+-I (satuan)
+-II (satuan
+-III (satuan)
+-1
+-2
++Implementasi Sistem
++Hasil implementasi berupa aplikasi web ATK CPS dengan menu yang berubah sesuai peran pengguna. Login memeriksa alamat surel dan kata sandi, kemudian middleware membatasi akses halaman. Master data meliputi pengguna, plant, item group, dan item. Modul transaksi meliputi barang masuk, batch persediaan, permintaan, pengeluaran, selisih stok, feedback, dan chat. Modul pelaporan menyediakan rekap pengguna, item, barang masuk, permintaan, pengeluaran, selisih, minimum stok, dan moving average dalam tampilan, PDF, atau Excel.
++Validasi diterapkan pada sisi server sehingga permintaan tanpa data wajib, kuantitas tidak sesuai, atau referensi transaksi yang tidak tersedia tidak langsung mengubah basis data. Pesan kesalahan ditempatkan dekat kolom bermasalah agar pengguna mengetahui tindakan koreksi. Operasi yang memengaruhi lebih dari satu tabel dijalankan sebagai satu rangkaian transaksi untuk menjaga konsistensi saldo, dokumen, dan detail item.
++Visibilitas Stok dan Permintaan
++Halaman tambah permintaan menampilkan item group, nama item, jumlah tersedia, satuan, harga, jumlah yang diminta, tanggal kebutuhan, dan keterangan. Pada Gambar 3, sistem menampilkan stok tercatat sebanyak 56 unit sebelum pengguna memasukkan permintaan 10 unit. Informasi tersebut membantu pengguna menyesuaikan kebutuhan dengan ketersediaan. Sistem tetap melakukan validasi saat data dikirim agar perubahan stok yang terjadi bersamaan tidak menghasilkan transaksi melebihi saldo.
++Gambar 3. Tampilan jumlah stok sebelum pengguna mengajukan permintaan.
++Setelah tombol submit diproses, dokumen permintaan dan detail item tersimpan bersama identitas pemohon. HR Admin dapat membuka daftar permintaan dan langsung mengetahui barang serta kuantitas yang diminta. Apabila permintaan disetujui dan barang diserahkan, transaksi pengeluaran mengurangi stok dan menautkan riwayat distribusi ke dokumen permintaan. Dengan demikian, ketersediaan informasi transaksi terjadi segera setelah pencatatan, bukan melalui pemantauan fisik otomatis.
++Hasil Pengujian Black Box
++Pengujian mencakup 23 skenario pada lima kelompok fungsi. Login diuji menggunakan kredensial benar, kata sandi salah, dan akun tanpa hak akses. Barang masuk, barang keluar, permintaan, serta pengelolaan pengguna diuji terhadap pembuatan dokumen, validasi data, pembatalan, perubahan status, persetujuan, dan keterkaitan item.
++Tabel 2. Ringkasan hasil pengujian black box
++Kelompok fungsi
++Jumlah skenario
++Sesuai
++Keberhasilan
++Login
+ 3
+-Aman
+-Sedang
+-Bahaya
+-300–400
+-300–400
+-300–400
+- 
+- 
+- 
+-Note: Kualitatif merujuk pada indeks BMKG Tahun 2011.
+- Pembahasan Data II
+-Penulis harus cermat dalam memilih penyajian data, karena seluruh naskah hanya terbatas maksimum 8 halaman. Sehingga perlu dilakukan pemilihan penyajian data yang tepat apakah menggunakan tabel, grafik dan kalimat pembahasan. Format penulisan persamaan matematis atau equation memiliki format seperti pada contoh persamaan (1). Pihak redaksi merekomendasikan untuk menggunakan fitur Microsoft Office Word [7]. Persamaan yang ditulis dalam naskah harus memiliki indeks kemunculan.
++3
++100%
++Barang masuk
++6
++6
++100%
++Barang keluar
++5
++5
++100%
++Permintaan
++5
++5
++100%
++Pengelolaan pengguna
++4
++4
++100%
++Total
++23
++23
++100%
++Seluruh skenario menghasilkan keluaran sesuai harapan. Hasil tersebut menunjukkan fungsi inti mampu menerima data yang benar, menolak data yang tidak memenuhi aturan, dan mempertahankan hubungan antartransaksi. Keberhasilan 100% pada skenario yang diuji tidak berarti sistem bebas dari seluruh kemungkinan kesalahan; pengujian lanjutan tetap diperlukan ketika volume data, pengguna serentak, lingkungan server, atau aturan bisnis berubah.
++Hasil System Usability Scale
++Perhitungan SUS dilakukan untuk setiap responden. Nilai rata-rata 87,5 menunjukkan penerimaan yang sangat baik. Nilai terendah adalah 80,0 dan nilai tertinggi 92,5. Walaupun jumlah responden terbatas, keterlibatan beberapa peran memberikan gambaran awal mengenai kemudahan penggunaan fungsi administratif maupun operasional.
++Tabel 3. Hasil perhitungan System Usability Scale
++Responden
++Peran
++Nilai SUS
++Kategori
++R1
++Administrator
++92,5
++A / Sangat bagus
++R2
++Administrator
++80,0
++A / Sangat bagus
++R3
++Pegawai operasional
++90,0
++A / Sangat bagus
++R4
++Pegawai keuangan
++82,5
++A / Sangat bagus
++R5
++Pegawai HR
++90,0
++A / Sangat bagus
++R6
++Pegawai IT
++90,0
++A / Sangat bagus
++R7
++Manager operasional
++82,5
++A / Sangat bagus
++R8
++Manager HR
++92,5
++A / Sangat bagus
++Rata-rata
++Delapan responden
++87,5
++A / Sangat bagus
++Hasil Evaluasi ISO/IEC 9126-3
++Evaluasi kualitas menghasilkan nilai rata-rata functionality 91%, usability 90%, dan efficiency 90,5%. Pada functionality, suitability memperoleh 95%, accuracy 87,5%, interoperability 90%, security 92,5%, dan compliance 90%. Pada usability, understandability memperoleh 90%, learnability 92,5%, operability 87,5%, attractiveness 85%, dan compliance 95%. Pada efficiency, time behavior memperoleh 89%, resource utilization 90%, dan compliance 92,5%.
++Tabel 4. Ringkasan evaluasi ISO/IEC 9126-3
++Karakteristik
++Subaspek yang dinilai
++Rata-rata
++Kategori
++Functionality
++Suitability, accuracy, interoperability, security, dan compliance.
++91,0%
++A
++Usability
++Understandability, learnability, operability, attractiveness, dan compliance.
++90,0%
++A
++Efficiency
++Time behavior, resource utilization, dan compliance.
++90,5%
++A
++Gambar 4. Ringkasan nilai SUS dan ISO/IEC 9126-3.
++Ketiga karakteristik berada pada kategori A. Nilai functionality yang tinggi konsisten dengan keberhasilan skenario black box. Nilai usability sejalan dengan hasil SUS dan menunjukkan antarmuka dapat dipahami serta dipelajari oleh peran berbeda. Nilai efficiency menunjukkan waktu respons dan penggunaan sumber daya dinilai memadai pada lingkungan pengujian. Aspek attractiveness memiliki nilai terendah, yaitu 85%, sehingga penyempurnaan tampilan visual dan konsistensi istilah masih menjadi ruang pengembangan.
++Keterbatasan penelitian mencakup jumlah responden yang masih delapan orang, pengujian pada lingkungan perusahaan yang terbatas, dan belum adanya integrasi dengan pemindaian barcode atau sistem pengadaan eksternal. Sistem juga belum melakukan sinkronisasi dengan sensor stok fisik. Penelitian lanjutan dapat menambah pengujian beban, audit keamanan, notifikasi stok minimum, dan analisis pola konsumsi per plant.
+ KESIMPULAN
+-Pada bagian ini berisikan kesimpulan dari hasil penelitian baik berupa angka numerik, kebijakan kualitatif atau variabel model hasil penelitian. Kesimpulan berisikan naskah teks paragraf dan tidak mengizinkan adanya gambar, persamaan (equation), dan tabel.
+-UCAPAN TERIMA KASIH
+-Pada bagian ini bersifat optional, boleh dihilangkan oleh penulis. Ucapan terima kasih berisikan prakata apresiasi penulis kepada orang, kelompok atau instansi yang berkontribusi pada program penelitian.
++Aplikasi monitoring stok ATK berbasis web berhasil mengintegrasikan data pengguna, plant, item, barang masuk, permintaan, pengeluaran, selisih, feedback, dan laporan. Seluruh 23 skenario black box berjalan sesuai hasil yang diharapkan. Aplikasi menampilkan stok tercatat sebelum permintaan dibuat dan menyediakan informasi pemohon, barang, serta kuantitas kepada HR Admin segera setelah transaksi tersimpan. Mekanisme tersebut meningkatkan ketertelusuran tanpa memberikan kewenangan perubahan stok kepada karyawan biasa.
++Penerapan model prototype mendukung penyempurnaan kebutuhan dan antarmuka secara iteratif. Hasil SUS sebesar 87,5 menunjukkan kategori A atau sangat bagus. Evaluasi ISO/IEC 9126-3 menghasilkan functionality 91%, usability 90%, dan efficiency 90,5%, yang seluruhnya berada pada kategori A. Dengan hasil tersebut, sistem layak digunakan sebagai sarana pencatatan dan monitoring persediaan ATK di PT Catur Pilar Sejahtera. Pengembangan selanjutnya disarankan mencakup integrasi barcode, notifikasi stok minimum, pengujian keamanan dan beban, serta integrasi dengan proses pengadaan.
+ DAFTAR PUSTAKA
+-[1]  Center for History and New Media, “Zotero Quick Start Guide.” [Online]. Available: http://zotero.org/support/quick_start_guide.
+-[2]  E. J. Marmel, Word 2016. Indianapolis, IN: Visual, an imprint of Wiley, John Wiley & Sons, Inc, 2016.
+-[3]  D. Graffox, “IEEE Citation Reference.” Sep-2009.
+-[4]  M. Nur et al., “Evaluation of Novel Integrated Dielectric Barrier Discharge Plasma as Ozone Generator,” Bull. Chem. React. Eng. Catal., vol. 12, no. 1, p. 24, Apr. 2017.
+-[5]  P. N. Kementerian, “Permendiknas No. 17 tahun 2010 tentang Pencegahan dan Penanggulangan Plagiat di Perguruan Tinggi,” 2010. [Online]. Available: http://idr.iain-antasari.ac.id/479/. [Accessed: 11-Jun-2017].
+-[6]  R. Macfarlane, Original Copy: Plagiarism and Originality in Nineteenth-Century Literature, 1 edition. Oxford ; New York: Oxford University Press, 2007.
+-[7]  D. Gookin, Word 2016 for professionals for dummies. Hoboken, NJ: John Wiley & Sons, 2016.
++[1] M. K. Hidayat, “Rancang bangun sistem informasi persediaan obat pada Puskesmas Babelan I Kabupaten Bekasi,” JIMP - Jurnal Informatika Merdeka Pasuruan, vol. 4, no. 1, pp. 8-17, 2019. [Online]. Available: https://doi.org/10.37438/jimp.v4i1.193
++[2] S. Monalisa, E. D. P. Putra, and F. Kurnia, “Rancang bangun sistem informasi inventory obat pada Rumah Sakit Jiwa Tampan berbasis web,” Query: Journal of Information Systems, vol. 2, no. 2, pp. 58-65, 2018. [Online]. Available: https://doi.org/10.58836/query.v2i2.2610
++[3] Fitriyana and A. Sucipto, “Sistem informasi penjualan oleh sales marketing pada PT Erlangga Mahameru,” Jurnal Teknologi dan Sistem Informasi, vol. 1, no. 1, pp. 105-110, 2020. [Online]. Available: https://doi.org/10.33365/jtsi.v1i1.239
++[4] G. R. U. Sinaga and Samsudin, “Implementasi framework Laravel dalam sistem reservasi pada Restoran Cindelaras Kota Medan,” Jurnal Janitra Informatika dan Sistem Informasi, vol. 1, no. 2, pp. 73-84, 2021. [Online]. Available: https://doi.org/10.25008/janitra.v1i2.131
++[5] A. F. Amrillah, Z. A. Zahroh, and M. G. W. E. N. Pamungkas, “Analisis metode economic order quantity sebagai dasar pengendalian persediaan bahan baku pembantu,” Jurnal Administrasi Bisnis, vol. 33, no. 1, pp. 35-42, 2016. [Online]. Available: https://download.garuda.kemdikbud.go.id/article.php?article=405232
++[6] A. A. Azzahra, Sistem prediksi pengadaan stok barang dengan metode single exponential smoothing, Undergraduate thesis, Universitas Muhammadiyah Magelang, Magelang, Indonesia, 2022. [Online]. Available: https://repositori.unimma.ac.id/3742/
++[7] F. L. D. Cahyanti, F. Sarasati, W. Widiastuti, and E. Firasari, “Perancangan e-commerce sebagai media pemasaran kerajinan bambu,” Edumatic: Jurnal Pendidikan Informatika, vol. 5, no. 1, pp. 70-79, 2021. [Online]. Available: https://doi.org/10.29408/edumatic.v5i1.3275
++[8] J. R. Sagala, “Model rapid application development dalam pengembangan sistem informasi penjadwalan belajar mengajar,” Jurnal Mantik Penusa, vol. 2, no. 1, pp. 87-90, 2018. [Online]. Available: https://e-jurnal.pelitanusantara.ac.id/index.php/mantik/article/view/454
++[9] J. Brooke, “SUS: A quick and dirty usability scale,” in Usability Evaluation in Industry, P. W. Jordan, B. Thomas, B. A. Weerdmeester, and A. L. McClelland, Eds. London, U.K.: Taylor & Francis, 1996, pp. 189-194. [Online]. Available: https://doi.org/10.1201/9781498710411-35
++[10] ISO/IEC, Software Engineering - Product Quality - Part 3: Internal Metrics, ISO/IEC TR 9126-3:2003, 2003. [Online]. Available: https://www.iso.org/standard/22891.html

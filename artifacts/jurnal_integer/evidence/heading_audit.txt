@@ -1,0 +1,13 @@
+HEADING STYLE COUNTS
+- (no Heading styles found)
+
+NUMBERING WITHOUT HEADING STYLE (common TOC issue)
+- p#19: style='Normal' text='Metode penulisan'
+- p#20: style='Normal' text='Poin pertama'
+- p#21: style='Normal' text='Poin kedua'
+- p#22: style='Normal' text='Metode pengisian'
+- p#23: style='Normal' text='Poin pertama'
+- p#24: style='Normal' text='Poin kedua'
+
+REMINDER
+- TOC relies on Heading styles (Heading 1/2/3...). Avoid manual numbering + direct formatting for headings.

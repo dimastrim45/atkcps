@@ -1,0 +1,17 @@
+page_cm 21.0 29.7
+margins_cm 4.0 3.0 3.0 3.0
+title DAFTAR RIWAYAT HIDUP size_pt 14.0
+normal_font Times New Roman normal_size_pt 12.0
+tables 3 images 1
+Dimas Tri Martono True
+06.2019.1.07146 True
+IT Specialist True
+Surabaya, Jawa Timur, Indonesia True
+dimastm45@gmail.com True
+linkedin.com/in/dimas-tri-martono-58a348211 True
+Laravel True
+HTML5 True
+PHP True
+MySQL True
+JavaScript True
+Cascading Style Sheets (CSS) True

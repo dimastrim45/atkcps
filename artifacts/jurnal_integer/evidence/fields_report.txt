@@ -1,0 +1,19 @@
+FIELD COUNTS
+- PAGE: 2
+
+EXAMPLES
+
+[PAGE]
+  - PAGE
+  - PAGE
+
+PER-PART DETAILS
+
+== word/header1.xml ==
+- PAGE
+
+== word/header2.xml ==
+- PAGE
+
+REMINDER
+- If the PDF/PNGs show placeholders or wrong page numbers/TOC, open in Word and run: Ctrl+A → F9 (Update Fields), then re-render.

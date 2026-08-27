@@ -1,0 +1,14 @@
+[style_lint] direct run-formatting runs: 87
+[style_lint] direct paragraph-formatting paragraphs: 63
+[style_lint] top fonts by char count: Times New Roman(2433), Courier New(105)
+[style_lint] heading-like paragraphs not using Heading styles (first 10):
+  - #2: style='Normal' text='Judul Maksimal Lima Belas Kata, Ukuran 14pt'
+  - #4: style='Normal' text='Penulis Pertama1, Penulis Kedua2'
+  - #16: style='Normal' text='1.1. Metode'
+  - #30: style='Normal' text='Gambar 1. Alasan menggunakan smart mobile phone '
+  - #31: style='Normal' text='(judul gambar di bagian bawah, Rata Tengah, ukuran 10 pt, Bold)'
+  - #34: style='Normal' text='Kode 1. Penghitungan jumlah peminat (ukuran 10pt)'
+  - #38: style='Normal' text='					(1)'
+  - #40: style='Normal' text='2. Tinjauan Pustaka'
+  - #42: style='Normal' text='3. Metode Penelitian'
+  - #44: style='Normal' text='dst'
